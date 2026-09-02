@@ -1503,40 +1503,149 @@ textarea.form-input {
 /* ─────────────────────────────────────────────────────────────
    RESPONSIVE
 ───────────────────────────────────────────────────────────── */
+
+/* Prevent any horizontal overflow at the root level */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 @media (max-width: 768px) {
+  /* ── Header ── */
+  .admin-header {
+    padding: 0.75rem 1rem;
+  }
+
   .admin-header-container {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+    align-items: stretch;
+    gap: 0.6rem;
   }
+
+  .admin-brand {
+    align-self: flex-start;
+  }
+
+  /* Nav tabs: scrollable row, no text wrap */
   .admin-nav-tabs {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
   }
+  .admin-nav-tabs::-webkit-scrollbar { display: none; }
+
+  .admin-nav-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  /* Actions row: spread out full width */
   .admin-nav-actions {
     width: 100%;
     justify-content: space-between;
   }
-  .admin-main {
-    padding: 1.25rem 1rem 2rem;
+
+  .admin-link-public,
+  .btn-logout {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.7rem;
   }
+
+  /* ── Main content ── */
+  .admin-main {
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  .admin-page-title {
+    font-size: 1.25rem;
+  }
+
+  .admin-page-subtitle {
+    font-size: 0.82rem;
+  }
+
+  /* ── Events / Stats grids ── */
   .events-grid {
     grid-template-columns: 1fr;
   }
   .stats-grid {
     grid-template-columns: 1fr;
   }
+
+  /* ── Messages toolbar: stack filter tabs above search ── */
+  .messages-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .messages-tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .messages-tabs::-webkit-scrollbar { display: none; }
+
+  .msg-tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .messages-search-wrap {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* ── Message rows: stack vertically ── */
   .message-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
   }
+
   .msg-col-sender {
     width: 100%;
   }
+
+  .msg-col-content {
+    width: 100%;
+  }
+
   .msg-col-meta {
     width: 100%;
     justify-content: space-between;
+  }
+
+  /* ── Message detail modal ── */
+  .message-modal-card {
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--admin-radius) var(--admin-radius) 0 0;
+    max-height: 92vh;
+  }
+
+  .msg-modal-footer {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .msg-modal-footer > div {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .msg-modal-footer .btn {
+    flex: 1;
   }
 }
 
@@ -1595,10 +1704,16 @@ textarea.form-input {
 @media (max-width: 640px) {
   .admin-hub-grid {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1rem;
   }
   .admin-hub-title {
-    font-size: 1.65rem;
+    font-size: 1.5rem;
+  }
+  .admin-hub-header {
+    margin-bottom: 1.5rem;
+  }
+  .hub-card {
+    padding: 1.5rem 1.25rem;
   }
 }
 
