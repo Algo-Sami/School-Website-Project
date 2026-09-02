@@ -18,10 +18,29 @@ const supabase = createClient(
 );
 
 // ---------------------------------------------------------------------------
-// Seed default admin user if the table is empty
+// Seed default admin user & verify database tables on startup
 // ---------------------------------------------------------------------------
-async function seedDefaultAdmin() {
+async function initDatabase() {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY) return;
+  
+  // 1. Verify all required database tables exist
+  const requiredTables = ['admin_users', 'events', 'event_media', 'contact_messages'];
+  for (const table of requiredTables) {
+    try {
+      const { error } = await supabase.from(table).select('id').limit(1);
+      if (error) {
+        if (error.code === 'PGRST205' || error.message.includes('schema cache') || error.message.includes('not find the table')) {
+          console.error(`[DB ERROR] Table 'public.${table}' does NOT exist in Supabase! Please execute data/schema_contact_messages.sql in Supabase SQL Editor.`);
+        } else {
+          console.warn(`[DB] Notice checking '${table}':`, error.message);
+        }
+      }
+    } catch (err) {
+      console.error(`[DB] Error verifying table '${table}':`, err.message);
+    }
+  }
+
+  // 2. Seed default admin if empty
   try {
     const { count, error } = await supabase
       .from('admin_users')
@@ -56,8 +75,8 @@ async function seedDefaultAdmin() {
   }
 }
 
-// Run seed on startup (non-blocking)
-seedDefaultAdmin().catch(console.error);
+// Run initialization on startup (non-blocking)
+initDatabase().catch(console.error);
 
 // ---------------------------------------------------------------------------
 // Database helper functions (all async)
@@ -286,19 +305,20 @@ const dbHelpers = {
       updated_at: now,
     };
 
-    try {
+    if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
       const { data, error } = await supabase
         .from('contact_messages')
         .insert(msgRecord)
         .select()
         .single();
-      if (!error && data) return data;
-      if (error) console.warn('[DB] Supabase insert contact_messages notice:', error.message);
-    } catch (err) {
-      console.warn('[DB] Supabase contact_messages fallback trigger:', err.message);
+      if (error) {
+        console.error('[DB] Supabase insert contact_messages error:', error.message);
+        throw new Error(error.message);
+      }
+      return data || msgRecord;
     }
 
-    // Local fallback store
+    // Local fallback store (only if Supabase credentials are missing)
     const localMsgs = loadLocalMessages();
     localMsgs.unshift(msgRecord);
     saveLocalMessages(localMsgs);
@@ -306,31 +326,35 @@ const dbHelpers = {
   },
 
   async getAllMessages({ status, search } = {}) {
-    let list = [];
-    let supabaseSuccess = false;
-
-    try {
+    if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
       let query = supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
       if (status && status !== 'all') {
         query = query.eq('status', status);
       }
       const { data, error } = await query;
-      if (!error && Array.isArray(data)) {
-        list = data;
-        supabaseSuccess = true;
+      if (error) {
+        console.error('[DB] Supabase query contact_messages error:', error.message);
+        throw new Error(error.message);
       }
-    } catch (err) {
-      console.warn('[DB] Supabase query contact_messages notice:', err.message);
+
+      let list = data || [];
+      if (search && search.trim()) {
+        const q = search.trim().toLowerCase();
+        list = list.filter(m =>
+          (m.name && m.name.toLowerCase().includes(q)) ||
+          (m.email && m.email.toLowerCase().includes(q)) ||
+          (m.phone && m.phone.toLowerCase().includes(q)) ||
+          (m.subject && m.subject.toLowerCase().includes(q)) ||
+          (m.message && m.message.toLowerCase().includes(q))
+        );
+      }
+      return list;
     }
 
-    if (!supabaseSuccess) {
-      list = loadLocalMessages();
-      if (status && status !== 'all') {
-        list = list.filter(m => m.status === status);
-      }
+    let list = loadLocalMessages();
+    if (status && status !== 'all') {
+      list = list.filter(m => m.status === status);
     }
-
-    // Apply search filter if present
     if (search && search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter(m =>
@@ -341,20 +365,21 @@ const dbHelpers = {
         (m.message && m.message.toLowerCase().includes(q))
       );
     }
-
     return list;
   },
 
   async getMessageById(id) {
-    try {
+    if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
       const { data, error } = await supabase
         .from('contact_messages')
         .select('*')
         .eq('id', id)
         .maybeSingle();
-      if (!error && data) return data;
-    } catch (err) {
-      console.warn('[DB] Supabase getMessageById notice:', err.message);
+      if (error) {
+        console.error('[DB] Supabase getMessageById error:', error.message);
+        throw new Error(error.message);
+      }
+      return data;
     }
 
     const localMsgs = loadLocalMessages();
@@ -363,26 +388,18 @@ const dbHelpers = {
 
   async updateMessageStatus(id, status) {
     const now = new Date().toISOString();
-    try {
+    if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
       const { data, error } = await supabase
         .from('contact_messages')
         .update({ status, updated_at: now })
         .eq('id', id)
         .select()
         .single();
-      if (!error && data) {
-        // Also update local copy if present
-        const local = loadLocalMessages();
-        const idx = local.findIndex(m => m.id === id);
-        if (idx !== -1) {
-          local[idx].status = status;
-          local[idx].updated_at = now;
-          saveLocalMessages(local);
-        }
-        return data;
+      if (error) {
+        console.error('[DB] Supabase updateMessageStatus error:', error.message);
+        throw new Error(error.message);
       }
-    } catch (err) {
-      console.warn('[DB] Supabase updateMessageStatus notice:', err.message);
+      return data;
     }
 
     const local = loadLocalMessages();
@@ -397,10 +414,13 @@ const dbHelpers = {
   },
 
   async deleteMessage(id) {
-    try {
-      await supabase.from('contact_messages').delete().eq('id', id);
-    } catch (err) {
-      console.warn('[DB] Supabase deleteMessage notice:', err.message);
+    if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
+      const { error } = await supabase.from('contact_messages').delete().eq('id', id);
+      if (error) {
+        console.error('[DB] Supabase deleteMessage error:', error.message);
+        throw new Error(error.message);
+      }
+      return { id };
     }
 
     const local = loadLocalMessages();
@@ -414,18 +434,19 @@ const dbHelpers = {
   },
 
   async getMessageStats() {
-    try {
+    if (SUPABASE_URL && SUPABASE_SERVICE_KEY) {
       const { data, error } = await supabase.from('contact_messages').select('status');
-      if (!error && Array.isArray(data)) {
-        return {
-          totalMessages: data.length,
-          unreadMessages: data.filter(m => m.status === 'unread').length,
-          readMessages: data.filter(m => m.status === 'read').length,
-          archivedMessages: data.filter(m => m.status === 'archived').length,
-        };
+      if (error) {
+        console.error('[DB] Supabase getMessageStats error:', error.message);
+        throw new Error(error.message);
       }
-    } catch (err) {
-      console.warn('[DB] Supabase getMessageStats notice:', err.message);
+      const records = data || [];
+      return {
+        totalMessages: records.length,
+        unreadMessages: records.filter(m => m.status === 'unread').length,
+        readMessages: records.filter(m => m.status === 'read').length,
+        archivedMessages: records.filter(m => m.status === 'archived').length,
+      };
     }
 
     const local = loadLocalMessages();

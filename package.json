@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "serve-static": "npx --yes serve . --listen 3000 --no-clipboard"
+    "serve-static": "npx --yes serve . --listen 3000 --no-clipboard",
+    "test:messages": "node test_messages_api.js",
+    "test:gallery": "node test_gallery_api.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
