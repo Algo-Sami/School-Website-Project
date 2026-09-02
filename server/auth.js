@@ -81,4 +81,5 @@ module.exports = {
   requireAdminApi,
   requireAdminPage,
   comparePassword: (plain, hashed) => bcrypt.compareSync(plain, hashed),
+  hashPassword: (plain) => bcrypt.hashSync(plain, bcrypt.genSaltSync(10)),
 };

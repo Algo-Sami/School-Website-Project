@@ -143,6 +143,56 @@
     }
   };
 
+  window.formatDateTime = function (dateStr) {
+    if (!dateStr) return '';
+    try {
+      const date = new Date(dateStr);
+      if (isNaN(date.getTime())) return dateStr;
+      return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+      });
+    } catch (e) {
+      return dateStr;
+    }
+  };
+
+  // Unread badge updater
+  window.updateUnreadMessagesBadge = async function () {
+    try {
+      const res = await fetch('/api/admin/messages/stats');
+      if (res.ok) {
+        const { stats } = await res.json();
+        const unread = stats ? (stats.unreadMessages || 0) : 0;
+        const badges = document.querySelectorAll('.nav-badge-unread');
+        badges.forEach(b => {
+          if (unread > 0) {
+            b.textContent = unread;
+            b.style.display = 'inline-flex';
+          } else {
+            b.style.display = 'none';
+          }
+        });
+        const countSpan = document.getElementById('stat-unread-messages');
+        if (countSpan) countSpan.textContent = unread;
+      }
+    } catch (e) {
+      // silent catch for polling
+    }
+  };
+
+  // Auto-init unread count and periodic 30s check
+  if (!window.location.pathname.includes('login')) {
+    document.addEventListener('DOMContentLoaded', () => {
+      window.updateUnreadMessagesBadge();
+      setInterval(window.updateUnreadMessagesBadge, 30000);
+    });
+  }
+
   // Check auth session
   window.checkAdminAuth = async function () {
     try {

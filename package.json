@@ -4,7 +4,7 @@
   "description": "Official website of Ashraf Islamia Model Public Secondary School",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
+    "dev": "nodemon server.js",
     "start": "node server.js",
     "serve-static": "npx --yes serve . --listen 3000 --no-clipboard"
   },
@@ -18,7 +18,16 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1"
   },
-  "keywords": ["school", "education", "website", "admin", "gallery"],
+  "keywords": [
+    "school",
+    "education",
+    "website",
+    "admin",
+    "gallery"
+  ],
   "author": "Ashraf Islamia Model Public Secondary School",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
 }

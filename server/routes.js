@@ -7,6 +7,7 @@ const {
   generateToken,
   requireAdminApi,
   comparePassword,
+  hashPassword,
 } = require('./auth');
 
 const STORAGE_BUCKET = 'gallery';
@@ -181,6 +182,114 @@ router.get('/events/:id', async (req, res) => {
   }
 });
 
+// ---------------------------------------------------------------------------
+// Rate Limiter & Anti-Spam Helper for Contact Submissions
+// ---------------------------------------------------------------------------
+const contactRateLimitMap = new Map(); // ip -> { count, firstHit, lastHit }
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const MAX_REQUESTS_PER_WINDOW = 5;
+const COOLDOWN_MS = 10 * 1000; // 10 seconds between submissions
+
+function checkContactRateLimit(ip) {
+  const now = Date.now();
+  const entry = contactRateLimitMap.get(ip);
+
+  // Prune map if too large
+  if (contactRateLimitMap.size > 2000) {
+    for (const [key, val] of contactRateLimitMap.entries()) {
+      if (now - val.firstHit > RATE_LIMIT_WINDOW_MS) {
+        contactRateLimitMap.delete(key);
+      }
+    }
+  }
+
+  if (!entry || now - entry.firstHit > RATE_LIMIT_WINDOW_MS) {
+    contactRateLimitMap.set(ip, { count: 1, firstHit: now, lastHit: now });
+    return { allowed: true };
+  }
+
+  // Check cooldown
+  if (now - entry.lastHit < COOLDOWN_MS) {
+    const waitSec = Math.ceil((COOLDOWN_MS - (now - entry.lastHit)) / 1000);
+    return { allowed: false, message: `Please wait ${waitSec}s before submitting another message.` };
+  }
+
+  if (entry.count >= MAX_REQUESTS_PER_WINDOW) {
+    return { allowed: false, message: 'Too many messages sent. Please try again in a few minutes.' };
+  }
+
+  entry.count += 1;
+  entry.lastHit = now;
+  return { allowed: true };
+}
+
+// POST /api/contact — Public contact form submission with spam protection
+router.post('/contact', async (req, res) => {
+  try {
+    const clientIp = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || 'unknown';
+
+    // 1. Honeypot check (hidden bot field)
+    const { _gotcha, honeypot } = req.body || {};
+    if (_gotcha || honeypot) {
+      // Silently return success to fool spam bots without storing in DB
+      return res.json({ success: true, message: 'Your message has been received.' });
+    }
+
+    // 2. IP Rate limiting
+    const rateCheck = checkContactRateLimit(clientIp);
+    if (!rateCheck.allowed) {
+      return res.status(429).json({ error: rateCheck.message });
+    }
+
+    // 3. Field validation & sanitization
+    let { name, email, phone, subject, message } = req.body || {};
+    name = String(name || '').trim();
+    email = String(email || '').trim();
+    phone = String(phone || '').trim();
+    subject = String(subject || '').trim();
+    message = String(message || '').trim();
+
+    if (!name || name.length < 2 || name.length > 100) {
+      return res.status(400).json({ error: 'Please enter a valid full name (2–100 characters).' });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email) || email.length > 150) {
+      return res.status(400).json({ error: 'Please provide a valid email address.' });
+    }
+
+    if (phone && phone.length > 35) {
+      return res.status(400).json({ error: 'Phone number exceeds maximum length.' });
+    }
+
+    if (!subject || subject.length < 2 || subject.length > 200) {
+      return res.status(400).json({ error: 'Please enter a subject (2–200 characters).' });
+    }
+
+    if (!message || message.length < 5 || message.length > 3000) {
+      return res.status(400).json({ error: 'Message must be between 5 and 3000 characters.' });
+    }
+
+    // 4. Save message to database
+    const saved = await dbHelpers.createMessage({
+      name,
+      email,
+      phone,
+      subject,
+      message,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'Thank you! Your inquiry has been sent to our administration.',
+      id: saved.id,
+    });
+  } catch (err) {
+    console.error('[API] Error submitting contact message:', err);
+    res.status(500).json({ error: 'Failed to submit message. Please try again shortly.' });
+  }
+});
+
 /* ═══════════════════════════════════════════════════════════
    ADMIN AUTHENTICATION ROUTES
 ═══════════════════════════════════════════════════════════ */
@@ -238,6 +347,47 @@ router.get('/admin/me', requireAdminApi, (req, res) => {
       createdAt: req.user.created_at,
     },
   });
+});
+
+// POST /admin/change-password — Update administrator password securely
+router.post('/admin/change-password', requireAdminApi, async (req, res) => {
+  try {
+    const { currentPassword, newPassword, confirmPassword } = req.body || {};
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      return res.status(400).json({ error: 'All fields (current password, new password, and confirmation) are required.' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: 'New password must be at least 6 characters long.' });
+    }
+
+    if (newPassword !== confirmPassword) {
+      return res.status(400).json({ error: 'New password and confirmation password do not match.' });
+    }
+
+    if (currentPassword === newPassword) {
+      return res.status(400).json({ error: 'New password must be different from your current password.' });
+    }
+
+    // Fetch authoritative admin record with password hash
+    const user = await dbHelpers.findUserByUsername(req.user.username);
+    if (!user || !comparePassword(currentPassword, user.password_hash)) {
+      return res.status(401).json({ error: 'Current password is incorrect.' });
+    }
+
+    // Hash new password using bcrypt server-side
+    const newHash = hashPassword(newPassword);
+    await dbHelpers.updateUserPassword(user.id, newHash);
+
+    res.json({
+      success: true,
+      message: 'Password updated successfully! Please use your new password for subsequent logins.',
+    });
+  } catch (err) {
+    console.error('[Admin API] Change password error:', err);
+    res.status(500).json({ error: 'Failed to update password: ' + (err.message || 'Server error') });
+  }
 });
 
 /* ═══════════════════════════════════════════════════════════
@@ -350,7 +500,7 @@ router.post('/admin/events/:id/media', requireAdminApi, async (req, res) => {
 });
 
 // POST /api/admin/events/:id/media/confirm — Confirm successfully uploaded files and store in DB
-router.post('/api/admin/events/:id/media/confirm', requireAdminApi, async (req, res) => {
+router.post('/admin/events/:id/media/confirm', requireAdminApi, async (req, res) => {
   try {
     const eventId = req.params.id;
     const event = await dbHelpers.getEventById(eventId);
@@ -478,6 +628,104 @@ router.delete('/admin/events/:id', requireAdminApi, async (req, res) => {
   } catch (err) {
     console.error('[Admin API] Error deleting event:', err);
     res.status(500).json({ error: 'Failed to delete event.' });
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════
+   ADMIN CONTACT MESSAGES MANAGEMENT
+═══════════════════════════════════════════════════════════ */
+
+// GET /api/admin/messages/stats — Unread and total message counts
+router.get('/admin/messages/stats', requireAdminApi, async (req, res) => {
+  try {
+    const stats = await dbHelpers.getMessageStats();
+    res.json({ success: true, stats });
+  } catch (err) {
+    console.error('[Admin API] Error getting message stats:', err);
+    res.status(500).json({ error: 'Failed to retrieve message stats.' });
+  }
+});
+
+// GET /api/admin/messages — List messages with optional status and search filters
+router.get('/admin/messages', requireAdminApi, async (req, res) => {
+  try {
+    const { status, search } = req.query || {};
+    const messages = await dbHelpers.getAllMessages({ status, search });
+    const stats = await dbHelpers.getMessageStats();
+    res.json({
+      success: true,
+      messages,
+      total: messages.length,
+      unreadCount: stats.unreadMessages,
+      stats,
+    });
+  } catch (err) {
+    console.error('[Admin API] Error getting messages:', err);
+    res.status(500).json({ error: 'Failed to retrieve messages.' });
+  }
+});
+
+// GET /api/admin/messages/:id — Single message detail (auto-marks as read)
+router.get('/admin/messages/:id', requireAdminApi, async (req, res) => {
+  try {
+    const messageId = req.params.id;
+    const msg = await dbHelpers.getMessageById(messageId);
+    if (!msg) {
+      return res.status(404).json({ error: 'Message not found.' });
+    }
+
+    // Auto mark as read if currently unread
+    if (msg.status === 'unread') {
+      await dbHelpers.updateMessageStatus(messageId, 'read');
+      msg.status = 'read';
+    }
+
+    res.json({ success: true, message: msg });
+  } catch (err) {
+    console.error('[Admin API] Error getting message:', err);
+    res.status(500).json({ error: 'Failed to retrieve message.' });
+  }
+});
+
+// PATCH /api/admin/messages/:id/status — Update status (unread, read, archived)
+router.patch('/admin/messages/:id/status', requireAdminApi, async (req, res) => {
+  try {
+    const messageId = req.params.id;
+    const { status } = req.body || {};
+
+    if (!status || !['unread', 'read', 'archived'].includes(status)) {
+      return res.status(400).json({ error: 'Invalid status. Allowed values: unread, read, archived.' });
+    }
+
+    const updated = await dbHelpers.updateMessageStatus(messageId, status);
+    if (!updated) {
+      return res.status(404).json({ error: 'Message not found.' });
+    }
+
+    res.json({
+      success: true,
+      message: `Message marked as ${status}.`,
+      data: updated,
+    });
+  } catch (err) {
+    console.error('[Admin API] Error updating message status:', err);
+    res.status(500).json({ error: 'Failed to update message status.' });
+  }
+});
+
+// DELETE /api/admin/messages/:id — Delete a message
+router.delete('/admin/messages/:id', requireAdminApi, async (req, res) => {
+  try {
+    const messageId = req.params.id;
+    const deleted = await dbHelpers.deleteMessage(messageId);
+    res.json({
+      success: true,
+      message: 'Message deleted successfully.',
+      deletedId: messageId,
+    });
+  } catch (err) {
+    console.error('[Admin API] Error deleting message:', err);
+    res.status(500).json({ error: 'Failed to delete message.' });
   }
 });
 

@@ -480,6 +480,18 @@ textarea.form-control {
   animation: fadeIn 0.4s ease-out forwards;
 }
 
+.form-status-info.form-status-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-left-color: #10b981;
+  color: #065f46;
+}
+
+.form-status-info.form-status-error {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-left-color: #ef4444;
+  color: #991b1b;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }

@@ -84,6 +84,17 @@ const dbHelpers = {
     return data;
   },
 
+  async updateUserPassword(id, passwordHash) {
+    const { data, error } = await supabase
+      .from('admin_users')
+      .update({ password_hash: passwordHash })
+      .eq('id', id)
+      .select('id, username')
+      .single();
+    if (error) throw new Error(error.message);
+    return data;
+  },
+
   // ── Stats ─────────────────────────────────────────────────────────────────
   async getStats() {
     const [eventsRes, photosRes, videosRes] = await Promise.all([
@@ -258,6 +269,202 @@ const dbHelpers = {
     if (error) throw new Error(error.message);
     return media;
   },
+
+  // ── Contact Messages ──────────────────────────────────────────────────────
+  async createMessage({ name, email, phone, subject, message }) {
+    const now = new Date().toISOString();
+    const id = 'msg-' + Date.now().toString(36) + '-' + Math.random().toString(36).substring(2, 7);
+    const msgRecord = {
+      id,
+      name: (name || '').trim(),
+      email: (email || '').trim().toLowerCase(),
+      phone: (phone || '').trim(),
+      subject: (subject || '').trim(),
+      message: (message || '').trim(),
+      status: 'unread',
+      created_at: now,
+      updated_at: now,
+    };
+
+    try {
+      const { data, error } = await supabase
+        .from('contact_messages')
+        .insert(msgRecord)
+        .select()
+        .single();
+      if (!error && data) return data;
+      if (error) console.warn('[DB] Supabase insert contact_messages notice:', error.message);
+    } catch (err) {
+      console.warn('[DB] Supabase contact_messages fallback trigger:', err.message);
+    }
+
+    // Local fallback store
+    const localMsgs = loadLocalMessages();
+    localMsgs.unshift(msgRecord);
+    saveLocalMessages(localMsgs);
+    return msgRecord;
+  },
+
+  async getAllMessages({ status, search } = {}) {
+    let list = [];
+    let supabaseSuccess = false;
+
+    try {
+      let query = supabase.from('contact_messages').select('*').order('created_at', { ascending: false });
+      if (status && status !== 'all') {
+        query = query.eq('status', status);
+      }
+      const { data, error } = await query;
+      if (!error && Array.isArray(data)) {
+        list = data;
+        supabaseSuccess = true;
+      }
+    } catch (err) {
+      console.warn('[DB] Supabase query contact_messages notice:', err.message);
+    }
+
+    if (!supabaseSuccess) {
+      list = loadLocalMessages();
+      if (status && status !== 'all') {
+        list = list.filter(m => m.status === status);
+      }
+    }
+
+    // Apply search filter if present
+    if (search && search.trim()) {
+      const q = search.trim().toLowerCase();
+      list = list.filter(m =>
+        (m.name && m.name.toLowerCase().includes(q)) ||
+        (m.email && m.email.toLowerCase().includes(q)) ||
+        (m.phone && m.phone.toLowerCase().includes(q)) ||
+        (m.subject && m.subject.toLowerCase().includes(q)) ||
+        (m.message && m.message.toLowerCase().includes(q))
+      );
+    }
+
+    return list;
+  },
+
+  async getMessageById(id) {
+    try {
+      const { data, error } = await supabase
+        .from('contact_messages')
+        .select('*')
+        .eq('id', id)
+        .maybeSingle();
+      if (!error && data) return data;
+    } catch (err) {
+      console.warn('[DB] Supabase getMessageById notice:', err.message);
+    }
+
+    const localMsgs = loadLocalMessages();
+    return localMsgs.find(m => m.id === id) || null;
+  },
+
+  async updateMessageStatus(id, status) {
+    const now = new Date().toISOString();
+    try {
+      const { data, error } = await supabase
+        .from('contact_messages')
+        .update({ status, updated_at: now })
+        .eq('id', id)
+        .select()
+        .single();
+      if (!error && data) {
+        // Also update local copy if present
+        const local = loadLocalMessages();
+        const idx = local.findIndex(m => m.id === id);
+        if (idx !== -1) {
+          local[idx].status = status;
+          local[idx].updated_at = now;
+          saveLocalMessages(local);
+        }
+        return data;
+      }
+    } catch (err) {
+      console.warn('[DB] Supabase updateMessageStatus notice:', err.message);
+    }
+
+    const local = loadLocalMessages();
+    const idx = local.findIndex(m => m.id === id);
+    if (idx !== -1) {
+      local[idx].status = status;
+      local[idx].updated_at = now;
+      saveLocalMessages(local);
+      return local[idx];
+    }
+    return null;
+  },
+
+  async deleteMessage(id) {
+    try {
+      await supabase.from('contact_messages').delete().eq('id', id);
+    } catch (err) {
+      console.warn('[DB] Supabase deleteMessage notice:', err.message);
+    }
+
+    const local = loadLocalMessages();
+    const idx = local.findIndex(m => m.id === id);
+    if (idx !== -1) {
+      const [removed] = local.splice(idx, 1);
+      saveLocalMessages(local);
+      return removed;
+    }
+    return { id };
+  },
+
+  async getMessageStats() {
+    try {
+      const { data, error } = await supabase.from('contact_messages').select('status');
+      if (!error && Array.isArray(data)) {
+        return {
+          totalMessages: data.length,
+          unreadMessages: data.filter(m => m.status === 'unread').length,
+          readMessages: data.filter(m => m.status === 'read').length,
+          archivedMessages: data.filter(m => m.status === 'archived').length,
+        };
+      }
+    } catch (err) {
+      console.warn('[DB] Supabase getMessageStats notice:', err.message);
+    }
+
+    const local = loadLocalMessages();
+    return {
+      totalMessages: local.length,
+      unreadMessages: local.filter(m => m.status === 'unread').length,
+      readMessages: local.filter(m => m.status === 'read').length,
+      archivedMessages: local.filter(m => m.status === 'archived').length,
+    };
+  },
 };
+
+// ---------------------------------------------------------------------------
+// Local messages storage fallback helpers
+// ---------------------------------------------------------------------------
+const fs = require('fs');
+const path = require('path');
+const LOCAL_MSG_FILE = path.join(__dirname, '..', 'data', 'contact_messages.json');
+
+function loadLocalMessages() {
+  try {
+    if (fs.existsSync(LOCAL_MSG_FILE)) {
+      const content = fs.readFileSync(LOCAL_MSG_FILE, 'utf8');
+      return JSON.parse(content) || [];
+    }
+  } catch (err) {
+    console.error('[DB] Error reading local messages fallback:', err.message);
+  }
+  return [];
+}
+
+function saveLocalMessages(messages) {
+  try {
+    const dir = path.dirname(LOCAL_MSG_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(LOCAL_MSG_FILE, JSON.stringify(messages, null, 2), 'utf8');
+  } catch (err) {
+    console.error('[DB] Error writing local messages fallback:', err.message);
+  }
+}
 
 module.exports = { supabase, dbHelpers };

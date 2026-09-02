@@ -437,18 +437,7 @@
   overflow: hidden;
 }
 
-#featured-educator::before {
-  content: '\201C';
-  position: absolute;
-  top: -30px;
-  left: 5%;
-  font-family: var(--font-display);
-  font-size: 28rem;
-  color: rgba(201, 168, 76, 0.05);
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
+
 
 .featured-inner {
   display: grid;

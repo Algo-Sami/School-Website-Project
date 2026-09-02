@@ -94,35 +94,82 @@
   }
 
   /**
-   * Handle the contact form Visual-Only Submission behaviour.
+   * Handle the contact form submission with live API integration,
+   * client-side validation, loading states, and feedback notices.
    */
   function initContactForm() {
     const form = document.getElementById('contact-enquiry-form');
     if (!form) return;
 
-    form.addEventListener('submit', function (e) {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message';
+
+    let statusNotice = document.getElementById('form-status-notice');
+    if (!statusNotice) {
+      statusNotice = document.createElement('div');
+      statusNotice.id = 'form-status-notice';
+      statusNotice.className = 'form-status-info';
+      form.appendChild(statusNotice);
+    }
+
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
-      // Show inline feedback notice instead of pretending it succeeded
-      let statusNotice = document.getElementById('form-status-notice');
-      if (!statusNotice) {
-        statusNotice = document.createElement('div');
-        statusNotice.id = 'form-status-notice';
-        statusNotice.className = 'form-status-info';
-        form.appendChild(statusNotice);
+      const name = (form.name ? form.name.value : '').trim();
+      const email = (form.email ? form.email.value : '').trim();
+      const phone = (form.phone ? form.phone.value : '').trim();
+      const subject = (form.subject ? form.subject.value : '').trim();
+      const message = (form.message ? form.message.value : '').trim();
+      const _gotcha = form._gotcha ? form._gotcha.value : '';
+
+      if (!name || !email || !subject || !message) {
+        showNotice('Please fill out all required fields.', 'error');
+        return;
       }
 
-      statusNotice.textContent = "Message functionality will be connected soon.";
-      statusNotice.classList.add('visible');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite; margin-right: 8px; vertical-align: middle;">
+            <circle cx="12" cy="12" r="10" stroke-opacity="0.25" />
+            <path d="M12 2a10 10 0 0 1 10 10" />
+          </svg> Sending...
+        `;
+      }
 
-      // Clear the inputs
-      form.reset();
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, subject, message, _gotcha }),
+        });
 
-      // Fade out notice after 5 seconds
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Unable to send your message right now. Please try again.');
+        }
+
+        showNotice(data.message || 'Thank you! Your message has been sent to our administration.', 'success');
+        form.reset();
+      } catch (err) {
+        console.error('[Contact Form Error]', err);
+        showNotice(err.message || 'An error occurred while sending your message.', 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+        }
+      }
+    });
+
+    function showNotice(text, type) {
+      statusNotice.textContent = text;
+      statusNotice.className = `form-status-info ${type === 'success' ? 'form-status-success' : 'form-status-error'} visible`;
       setTimeout(() => {
         statusNotice.classList.remove('visible');
-      }, 5000);
-    });
+      }, 7000);
+    }
   }
 
   function init() {

@@ -1835,18 +1835,6 @@ body.intro-skip #navbar {
   overflow: hidden;
 }
 
-#principal::before {
-  content: '\201C';
-  position: absolute;
-  top: -30px;
-  left: 5%;
-  font-family: var(--font-display);
-  font-size: 28rem;
-  color: rgba(201,168,76,0.06);
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
 
 .principal-inner {
   display: grid;
@@ -3093,6 +3081,8 @@ address {
   }
 
   /* Principal */
+
+
   .principal-inner {
     grid-template-columns: auto 1fr;
     gap: 48px;
