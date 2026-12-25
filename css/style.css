@@ -10,17 +10,17 @@
 /* ─── Design Tokens ──────────────────────────────────── */
 
 :root {
-  /* Core palette — Authentic Academic Oxford Editorial Theme */
+  /* Core palette — Authentic University Editorial Theme */
   --primary:          #002147;
-  --primary-light:    #0d3a6d;
+  --primary-light:    #163e6c;
   --primary-dark:     #001630;
-  --gold:             #f0cd46;
-  --gold-light:       #f6dc74;
-  --gold-dark:        #8c6d00;
-  --accent-blue:      #20b2e3;
-  --accent-blue-dark: #1499c7;
+  --gold:             #c8a248;
+  --gold-light:       #e4c46f;
+  --gold-dark:        #8b6d1f;
+  --accent-blue:      #c8a248;
+  --accent-blue-dark: #b38e34;
   --cream:            #ffffff;
-  --cream-dark:       #f4f2ed;
+  --cream-dark:       #f5f3ee;
 
   /* Text */
   --text-dark:        #002147;
@@ -3872,8 +3872,9 @@ address {
 
 
 /* ═══════════════════════════════════════════════════════
-   OXFORD EDITORIAL DESIGN SYSTEM & SCROLL-DRIVEN HERO
-   Authentic institutional layout, crisp corners, zero AI glare
+   UNIVERSITY EDITORIAL DESIGN SYSTEM & SCROLL-DRIVEN HERO
+   Seamless header, crisp antique gold, full-bleed photo
+   storytelling — built to feel authentic, not AI-generated
    ═══════════════════════════════════════════════════════ */
 
 /* ── Top Scroll Progress Hairline ── */
@@ -3882,7 +3883,7 @@ address {
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2.5px;
   background: var(--gold);
   transform: scaleX(0);
   transform-origin: left center;
@@ -3891,10 +3892,10 @@ address {
   will-change: transform;
 }
 
-/* ── Crisp Editorial Buttons (override bubbly pills) ── */
+/* ── Crisp Architectural Buttons ── */
 .btn {
-  border-radius: 3px;
-  letter-spacing: 0.015em;
+  border-radius: 2px;
+  letter-spacing: 0.02em;
   font-weight: 600;
 }
 
@@ -3907,20 +3908,20 @@ address {
 }
 
 .btn-primary {
-  background: var(--accent-blue);
-  color: var(--primary);
+  background: var(--gold);
+  color: var(--primary-dark);
   box-shadow: none;
 }
 
 .btn-primary:hover {
-  background: var(--accent-blue-dark);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.16);
+  background: var(--gold-light);
+  color: var(--primary-dark);
+  box-shadow: 0 4px 16px rgba(0, 22, 48, 0.22);
 }
 
 .btn-outline {
-  background: rgba(0, 33, 71, 0.42);
-  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
   color: #ffffff;
 }
 
@@ -3941,29 +3942,40 @@ address {
   color: #ffffff;
 }
 
-/* ── Editorial Section Headers ── */
+/* ── Refined Editorial Section Labels (hairline + uppercase) ── */
 .section-label {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--primary);
-  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  color: var(--gold-dark);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 5px 10px;
-  border-radius: 2px;
-  margin-bottom: 16px;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 14px;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold);
+  flex-shrink: 0;
 }
 
 .section-label--light {
-  background: var(--gold);
-  color: var(--primary);
+  background: none;
+  color: var(--gold-light);
 }
 
 .section-title {
   font-weight: 600;
   color: var(--primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .section-title em {
@@ -3972,117 +3984,251 @@ address {
 }
 
 .gold-rule {
-  height: 3px;
+  height: 2px;
   width: 48px;
-  background: var(--primary);
+  background: var(--gold);
   border-radius: 0;
 }
 
-/* ── Floating Oxford-Style Navbar (Homepage Hero State) ── */
+/* ═══════════════════════════════════════════════════════
+   SINGLE-PLANE UNIVERSITY HEADER
+   Full school name left · All 7 links cleanly flush right
+   No floating boxes, no duplicated Admissions button
+   ═══════════════════════════════════════════════════════ */
+
+/* Keep desktop header clean: hide duplicated CTA box inside #navbar
+   (Admissions is already cleanly listed in the right nav + mobile drawer) */
+@media (min-width: 992px) {
+  #navbar .nav-cta {
+    display: none !important;
+  }
+
+  #navbar {
+    padding-inline: clamp(28px, 4vw, 56px);
+    gap: 32px;
+  }
+
+  #navbar .nav-menu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 28px);
+    background: none;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  #navbar .nav-link {
+    padding: 8px 0;
+    font-size: 0.87rem;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    border-radius: 0;
+    background: none;
+    white-space: nowrap;
+  }
+
+  #navbar .nav-link::after {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    border-radius: 0;
+  }
+
+  #navbar .nav-link:hover::after,
+  #navbar .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Full school name lockup — crisp, dignified, never abbreviated */
+#navbar .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+}
+
+#navbar .nav-logo-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 22, 48, 0.25);
+}
+
+#navbar .nav-school-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.15vw, 1.04rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#navbar .nav-school-tagline {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Keep full school name crisp on small mobile without clipping */
+@media (max-width: 520px) {
+  #navbar .nav-logo-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  #navbar .nav-school-name {
+    font-size: 0.8rem;
+    white-space: normal;
+    max-width: 210px;
+  }
+
+  #navbar .nav-school-tagline {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Homepage top state — seamless dark top vignette over full-bleed hero */
 body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) {
-  background: transparent;
+  background: linear-gradient(to bottom, rgba(0, 20, 44, 0.84) 0%, rgba(0, 20, 44, 0.46) 62%, transparent 100%);
   box-shadow: none;
-  border-bottom: none;
-  padding-top: 18px;
-  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 16px;
+  padding-bottom: 16px;
 }
 
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-logo {
-  background: var(--primary);
-  padding: 8px 14px 8px 10px;
-  border-radius: 2px;
-  box-shadow: 0 2px 10px rgba(0, 22, 48, 0.25);
+body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-school-name {
+  color: #ffffff;
 }
 
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-menu {
-  background: var(--primary);
-  padding: 6px 10px;
-  border-radius: 2px;
-  gap: 2px;
-  box-shadow: 0 2px 10px rgba(0, 22, 48, 0.25);
+body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-school-tagline {
+  color: var(--gold-light);
 }
 
 body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.84rem;
-  font-weight: 500;
-  padding: 7px 12px;
-  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link:hover,
 body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link.active {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
 }
 
 body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link::after {
-  background: var(--gold);
-  bottom: 3px;
+  background: var(--gold-light);
 }
 
 body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-hamburger {
-  background: var(--primary);
-  padding: 10px;
-  border-radius: 2px;
-  box-shadow: 0 2px 10px rgba(0, 22, 48, 0.25);
-}
-
-.nav-cta {
-  background: var(--accent-blue);
-  color: var(--primary);
-  border-radius: 2px;
-  padding: 10px 18px;
-  font-weight: 700;
-  font-size: 0.82rem;
-  box-shadow: 0 2px 10px rgba(0, 22, 48, 0.22);
-}
-
-.nav-cta:hover {
-  background: var(--accent-blue-dark);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 22, 48, 0.28);
-}
-
-.nav-drawer .nav-cta {
-  border-radius: 2px;
-}
-
-/* Crisp scrolled & inner-page light bar */
-#navbar.scrolled {
-  background: #ffffff;
-  box-shadow: 0 1px 0 var(--border), 0 4px 16px rgba(0, 33, 71, 0.05);
-  border-bottom: 1px solid var(--border);
-}
-
-#navbar.scrolled .nav-cta,
-.about-page #navbar .nav-cta,
-.admissions-page #navbar .nav-cta,
-.contact-page #navbar .nav-cta,
-.facilities-page #navbar .nav-cta,
-.faculty-page #navbar .nav-cta,
-.gallery-page #navbar .nav-cta {
-  background: var(--primary);
-  color: #ffffff;
+  background: none;
+  padding: 8px;
   box-shadow: none;
 }
 
-#navbar.scrolled .nav-cta:hover,
-.about-page #navbar .nav-cta:hover,
-.admissions-page #navbar .nav-cta:hover,
-.contact-page #navbar .nav-cta:hover,
-.facilities-page #navbar .nav-cta:hover,
-.faculty-page #navbar .nav-cta:hover,
-.gallery-page #navbar .nav-cta:hover {
-  background: var(--primary-light);
-  color: #ffffff;
+body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-hamburger span {
+  background: #ffffff;
 }
 
-/* ── Scroll-Driven Pinned Hero Stage ── */
+/* Scrolled homepage & all inner pages — crisp solid white institutional bar */
+#navbar.scrolled,
+.about-page #navbar,
+.admissions-page #navbar,
+.contact-page #navbar,
+.facilities-page #navbar,
+.faculty-page #navbar,
+.gallery-page #navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 14px rgba(0, 33, 71, 0.06);
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
+#navbar.scrolled .nav-school-name,
+.about-page #navbar .nav-school-name,
+.admissions-page #navbar .nav-school-name,
+.contact-page #navbar .nav-school-name,
+.facilities-page #navbar .nav-school-name,
+.faculty-page #navbar .nav-school-name,
+.gallery-page #navbar .nav-school-name {
+  color: var(--primary);
+}
+
+#navbar.scrolled .nav-school-tagline,
+.about-page #navbar .nav-school-tagline,
+.admissions-page #navbar .nav-school-tagline,
+.contact-page #navbar .nav-school-tagline,
+.facilities-page #navbar .nav-school-tagline,
+.faculty-page #navbar .nav-school-tagline,
+.gallery-page #navbar .nav-school-tagline {
+  color: var(--gold-dark);
+}
+
+#navbar.scrolled .nav-link,
+.about-page #navbar .nav-link,
+.admissions-page #navbar .nav-link,
+.contact-page #navbar .nav-link,
+.facilities-page #navbar .nav-link,
+.faculty-page #navbar .nav-link,
+.gallery-page #navbar .nav-link {
+  color: var(--text-body);
+}
+
+#navbar.scrolled .nav-link:hover,
+.about-page #navbar .nav-link:hover,
+.admissions-page #navbar .nav-link:hover,
+.contact-page #navbar .nav-link:hover,
+.facilities-page #navbar .nav-link:hover,
+.faculty-page #navbar .nav-link:hover,
+.gallery-page #navbar .nav-link:hover,
+#navbar.scrolled .nav-link.active,
+.about-page #navbar .nav-link.active,
+.admissions-page #navbar .nav-link.active,
+.contact-page #navbar .nav-link.active,
+.facilities-page #navbar .nav-link.active,
+.faculty-page #navbar .nav-link.active,
+.gallery-page #navbar .nav-link.active {
+  color: var(--primary);
+}
+
+#navbar.scrolled .nav-link::after,
+.about-page #navbar .nav-link::after,
+.admissions-page #navbar .nav-link::after,
+.contact-page #navbar .nav-link::after,
+.facilities-page #navbar .nav-link::after,
+.faculty-page #navbar .nav-link::after,
+.gallery-page #navbar .nav-link::after {
+  background: var(--gold);
+}
+
+/* Mobile drawer CTA */
+.nav-drawer .nav-cta {
+  display: flex;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL-DRIVEN PINNED HERO SHOWCASE
+   Clean upper photo · Velvet lower scrim · Tight serif
+   5 real campus chapters synced with scroll + crisp bar
+   ═══════════════════════════════════════════════════════ */
+
 .hero-scroll-stage {
   position: relative;
   height: 360vh;
-  background: var(--primary);
+  background: var(--primary-dark);
 }
 
 .hero-scroll-stage #hero {
@@ -4094,11 +4240,12 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: var(--primary);
+  background: var(--primary-dark);
 }
 
-/* Hero imagery — scrubbed smoothly by scroll progress in slideshow.js */
 .hero-scroll-stage .hero-slide {
+  position: absolute;
+  inset: 0;
   opacity: 0;
   visibility: visible;
   transition: none;
@@ -4119,75 +4266,83 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
   animation: none !important;
 }
 
-/* Authentic Oxford bottom-up scrim: sunlit upper architecture, crisp white headline below */
+/* Photographic velvet scrim: keeps upper signboard/sky crisp, frames bottom headline */
 .hero-scroll-stage .hero-overlay {
   background:
-    linear-gradient(to top, rgba(0, 33, 71, 0.90) 0%, rgba(0, 33, 71, 0.62) 28%, rgba(0, 33, 71, 0.14) 58%, rgba(0, 33, 71, 0.16) 100%),
-    linear-gradient(to right, rgba(0, 33, 71, 0.56) 0%, rgba(0, 33, 71, 0.18) 48%, transparent 82%);
+    linear-gradient(to top, rgba(0, 18, 40, 0.94) 0%, rgba(0, 22, 48, 0.72) 26%, rgba(0, 22, 48, 0.22) 52%, rgba(0, 22, 48, 0.04) 75%, rgba(0, 20, 44, 0.34) 100%),
+    linear-gradient(to right, rgba(0, 18, 40, 0.62) 0%, rgba(0, 18, 40, 0.22) 45%, transparent 78%);
 }
 
-/* Bottom-left editorial copy block */
+/* Lower-left editorial headline block — tight so signboard stays visible above */
 .hero-scroll-stage .hero-content {
-  padding-inline: var(--container-px);
-  padding-bottom: clamp(92px, 11vh, 118px);
+  padding-inline: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(86px, 11vh, 112px);
   width: 100%;
-  max-width: var(--container-max);
+  max-width: 1360px;
   margin-inline: auto;
 }
 
 .hero-scroll-stage .hero-inner {
-  max-width: 660px;
+  max-width: 580px;
   text-align: left;
   align-items: flex-start;
   display: flex;
   flex-direction: column;
 }
 
-/* Signature yellow editorial date/category tag */
+/* Understated hairline + uppercase institutional metadata */
 .hero-scroll-stage .hero-label {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  color: var(--gold-light);
   font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  padding: 6px 12px;
-  border-radius: 2px;
-  margin-bottom: 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 12px;
   line-height: 1.2;
 }
 
 .hero-scroll-stage .hero-label::before {
-  display: none;
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1.5px;
+  background: var(--gold);
+  flex-shrink: 0;
 }
 
-/* Refined institutional serif headline */
+/* Refined, poised 2-line serif headline (never blocks upper campus photo) */
 .hero-scroll-stage .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.6vw, 3.65rem);
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
   font-weight: 500;
   color: #ffffff;
-  line-height: 1.13;
+  line-height: 1.15;
   letter-spacing: -0.015em;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 14px rgba(0, 14, 32, 0.35);
 }
 
 .hero-scroll-stage .hero-headline em {
-  font-style: normal;
-  color: #ffffff;
+  font-style: italic;
+  color: var(--gold-light);
 }
 
 .hero-scroll-stage .hero-sub {
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
-  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.92rem, 1.35vw, 1.02rem);
+  color: rgba(255, 255, 255, 0.88);
   font-weight: 400;
   line-height: 1.62;
-  max-width: 560px;
+  max-width: 500px;
   text-align: left;
-  margin-bottom: 26px;
+  margin-bottom: 22px;
 }
 
 .hero-scroll-stage .hero-ctas {
@@ -4195,73 +4350,99 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
   align-items: center;
   width: auto;
   max-width: 100%;
-  gap: 12px;
+  gap: 22px;
   flex-wrap: wrap;
 }
 
-.hero-scroll-stage .hero-ctas .btn {
+.hero-scroll-stage .hero-ctas .btn-primary {
   width: auto;
-  min-height: 46px;
-  padding: 12px 22px;
-  font-size: 0.92rem;
-  border-radius: 3px;
+  min-height: 44px;
+  padding: 11px 22px;
+  font-size: 0.88rem;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--primary-dark);
 }
 
-/* Subtle content transition on chapter change */
+.hero-scroll-stage .hero-ctas .btn-primary:hover {
+  background: var(--gold-light);
+  color: var(--primary-dark);
+}
+
+/* Understated editorial text link for secondary hero action */
+.hero-scroll-stage .hero-link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 4px 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-scroll-stage .hero-link-quiet:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+/* Smooth chapter text transition synced to scroll */
 .hero-copy-swap {
-  transition: opacity 260ms var(--ease-smooth), transform 320ms var(--ease-smooth);
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .hero-copy-swap.is-swapping {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(12px);
 }
 
-/* Bottom Editorial Chapter Navigation Bar */
+/* Bottom Chapter Progress Rail — FIXED visible tracks & clickable chapter tabs */
 .hero-chapter-bar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 3;
-  background: rgba(0, 22, 48, 0.72);
+  background: rgba(0, 18, 40, 0.78);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .hero-chapter-bar-inner {
-  max-width: var(--container-max);
+  max-width: 1360px;
   margin-inline: auto;
-  padding: 14px var(--container-px);
+  padding: 12px clamp(24px, 4vw, 56px) 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
 }
 
 .hero-chapter-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #ffffff;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  gap: 10px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hero-chapter-count {
-  color: var(--gold);
-  font-variant-numeric: tabular-nums;
+  color: var(--gold-light);
+  font-size: 0.76rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
 }
 
 .hero-chapter-title {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.86);
   text-transform: uppercase;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
 }
 
 .hero-scroll-stage .hero-indicators {
@@ -4270,41 +4451,70 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
   left: auto;
   bottom: auto;
   flex: 1;
-  max-width: 440px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  align-items: end;
 }
 
+/* Generous clickable button containing a razor-sharp 2px bar + label */
 .hero-scroll-stage .hero-dot {
-  flex: 1;
-  min-width: 24px;
-  width: auto;
-  height: 3px;
-  padding-block: 10px;
-  background: rgba(255, 255, 255, 0.26);
-  background-clip: content-box;
-  border-radius: 0;
   position: relative;
-  overflow: visible;
-  transition: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 28px;
+  padding: 4px 0 6px !important;
+  background: none !important;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
 }
 
-.hero-scroll-stage .hero-dot.active {
-  width: auto;
-  background: rgba(255, 255, 255, 0.34);
-  background-clip: content-box;
+.hero-dot-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: color 0.25s ease;
+}
+
+.hero-scroll-stage .hero-dot:hover .hero-dot-label,
+.hero-scroll-stage .hero-dot.active .hero-dot-label {
+  color: #ffffff;
+}
+
+.hero-dot-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
 }
 
 .hero-dot-fill {
   position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
+  inset: 0;
   width: 100%;
-  background: var(--gold);
+  height: 100%;
+  background: var(--gold-light);
   transform-origin: left center;
   transform: scaleX(0);
+  will-change: transform;
   pointer-events: none;
 }
 
@@ -4314,24 +4524,47 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
   align-items: center;
   gap: 6px;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity 0.3s ease;
 }
 
 .hero-scroll-stage .hero-scroll-hint.is-faded {
-  opacity: 0.25;
+  opacity: 0.22;
 }
 
-/* Mobile adjustments for pinned hero chapter bar */
+/* Mobile adjustments for pinned hero */
+@media (max-width: 900px) {
+  .hero-dot-label {
+    display: none;
+  }
+
+  .hero-scroll-stage .hero-dot {
+    min-height: 22px;
+    justify-content: center;
+  }
+
+  .hero-chapter-bar-inner {
+    padding-inline: 20px;
+    gap: 14px;
+  }
+}
+
 @media (max-width: 767px) {
   .hero-scroll-stage {
     height: 320vh;
   }
 
   .hero-scroll-stage .hero-content {
-    padding-bottom: 92px;
+    padding-inline: 20px;
+    padding-bottom: 78px;
+  }
+
+  .hero-scroll-stage .hero-headline {
+    font-size: clamp(1.65rem, 6.2vw, 2.2rem);
   }
 
   .hero-chapter-title,
@@ -4339,22 +4572,17 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
     display: none;
   }
 
-  .hero-chapter-bar-inner {
-    padding-block: 10px;
-    gap: 14px;
+  .hero-scroll-stage .hero-ctas {
+    gap: 16px;
   }
 
-  .hero-scroll-stage .hero-indicators {
-    max-width: none;
-  }
-
-  .hero-scroll-stage .hero-ctas .btn {
-    padding: 11px 18px;
-    font-size: 0.86rem;
+  .hero-scroll-stage .hero-ctas .btn-primary {
+    padding: 10px 18px;
+    font-size: 0.85rem;
   }
 }
 
-/* ── Restrained Institutional Card & Section Styling ── */
+/* ── Restrained Institutional Stats & Cards ── */
 #stats {
   background: var(--primary);
   border-bottom: 3px solid var(--gold);

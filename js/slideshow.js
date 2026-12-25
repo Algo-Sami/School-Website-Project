@@ -1,18 +1,14 @@
 /**
- * slideshow.js — Scroll-Driven Hero Storytelling Engine
- * Ashraf Islamia Model Public Secondary School
+ * slideshow.js — Scroll-Driven Campus Hero Showcase
+ * Ashraf Islamia Model Public School
  *
- * Pins the full-bleed hero inside #hero-scroll-stage and smoothly
- * crossfades + subtly scales/drifts all 5 campus images in direct
- * response to the user's scroll position.
- *
- * Features:
- *  - Continuous scroll-scrubbed opacity & optical parallax (60fps rAF)
- *  - Synchronized editorial copy block (tag, serif headline, subtitle, CTA)
- *  - Interactive clickable chapter progress bars (jump smoothly to any chapter)
- *  - Eagerly loads slide 0, preloads slides 1-4 smoothly on idle
- *  - Keyboard ArrowLeft / ArrowRight navigation while hero is in view
- *  - Full prefers-reduced-motion support
+ * Uses 5 authentic campus photographs (zero AI placeholders / wrong names)
+ * synchronized smoothly with scrolling:
+ *  - Continuous crossfade + optical scale/drift via requestAnimationFrame
+ *  - Live synchronized chapter copy (eyebrow, headline, subtitle, CTA link)
+ *  - Crisp visible chapter progress track with clickable chapter labels
+ *  - Keyboard ArrowLeft / ArrowRight navigation while hero is active
+ *  - Full prefers-reduced-motion accessibility support
  */
 
 (function () {
@@ -22,52 +18,52 @@
     {
       image: 'assets/images/hero_excellence.jpg',
       shortTitle: 'Heritage',
-      label: 'Est. 1994 · Mirza, Attock',
-      headline: 'Where excellence finds its home in every classroom',
-      sub: 'A legacy of academic distinction, moral character, and transformative education — shaping confident leaders for tomorrow.',
+      label: 'Established 1992 · Mirza, Attock',
+      headline: 'Knowledge grounded in character and purpose',
+      sub: 'Three decades of academic distinction, moral discipline, and dedicated mentorship in the heart of Mirza, Attock.',
       ctaText: 'Discover our school',
       ctaHref: '/about',
-      position: 'center center',
+      position: 'center 22%',
     },
     {
       image: 'assets/images/hero_classroom.png',
       shortTitle: 'Academics',
       label: 'Academic Distinction',
-      headline: 'Learning that ignites curiosity and lasting potential',
-      sub: 'Dedicated educators guide every student toward deep understanding, disciplined inquiry, and confident expression.',
+      headline: 'Classrooms built for curiosity and deep learning',
+      sub: 'Small-group guidance and structured instruction help every student master fundamentals with clarity and confidence.',
       ctaText: 'Meet our faculty',
       ctaHref: '/faculty',
-      position: 'center center',
+      position: 'center 35%',
     },
     {
       image: 'assets/images/hero_community_values.jpg',
-      shortTitle: 'Values',
-      label: 'Campus Community',
-      headline: 'A school community built on integrity and purpose',
-      sub: 'Beyond textbooks, we nurture character, respect, responsibility, and a lifelong commitment to serving others.',
-      ctaText: 'Explore school life',
+      shortTitle: 'Community',
+      label: 'Campus Life & Values',
+      headline: 'A disciplined community shaped by shared values',
+      sub: 'Morning assemblies, teamwork, and mutual respect cultivate responsible citizens ready to lead with integrity.',
+      ctaText: 'Explore facilities',
       ctaHref: '/facilities',
-      position: 'center 20%',
+      position: 'center 32%',
     },
     {
-      image: 'assets/images/hero_achievements.png',
-      shortTitle: 'Achievements',
-      label: 'Pride & Recognition',
-      headline: 'Celebrating every academic and personal milestone',
-      sub: 'Consistent board distinctions, science competitions, and co-curricular honours reflect our enduring standards.',
-      ctaText: 'View the gallery',
+      image: 'assets/images/about_hero_students.jpeg',
+      shortTitle: 'Early Years',
+      label: 'Primary to Matric',
+      headline: 'Nurturing young learners from their very first step',
+      sub: 'Warm, encouraging spaces where creativity, confidence, and a genuine love of learning flourish every single day.',
+      ctaText: 'View school gallery',
       ctaHref: '/gallery',
-      position: 'center center',
+      position: 'center 38%',
     },
     {
       image: 'assets/images/hero_sports_original.jpg',
       shortTitle: 'Athletics',
-      label: 'Body, Mind & Spirit',
-      headline: 'Building discipline and teamwork in every arena',
-      sub: 'From morning assemblies to inter-school athletics, students learn resilience, sportsmanship, and mutual respect.',
+      label: 'Co-Curricular Excellence',
+      headline: 'Champions in character, sport, and teamwork',
+      sub: 'Inter-school cricket and campus athletics build resilience, focus, and lifelong friendships beyond the classroom.',
       ctaText: 'Apply for admissions',
       ctaHref: '/admissions',
-      position: 'center center',
+      position: 'center 30%',
     },
   ];
 
@@ -125,7 +121,6 @@
     }
     const maxTravel = Math.max(1, stage.offsetHeight - window.innerHeight);
     const stageTop = stage.getBoundingClientRect().top + window.scrollY;
-    // Target squarely inside the chosen chapter slice
     const targetProgress = total > 1 ? clampedIdx / (total - 1) : 0;
     const targetY = stageTop + targetProgress * maxTravel;
     window.scrollTo({ top: Math.round(targetY), behavior: 'smooth' });
@@ -165,7 +160,7 @@
       slideEls.push(el);
       imgEls.push(img);
 
-      // Interactive progress bar tab
+      // Clickable chapter tab with visible label + crisp 2px progress track
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
@@ -173,10 +168,20 @@
       dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       dot.setAttribute('aria-label', 'Chapter ' + (i + 1) + ': ' + slide.shortTitle);
 
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'hero-dot-label';
+      labelSpan.textContent = String(i + 1).padStart(2, '0') + ' ' + slide.shortTitle;
+
+      const track = document.createElement('span');
+      track.className = 'hero-dot-track';
+      track.setAttribute('aria-hidden', 'true');
+
       const fill = document.createElement('span');
       fill.className = 'hero-dot-fill';
-      fill.setAttribute('aria-hidden', 'true');
-      dot.appendChild(fill);
+      track.appendChild(fill);
+
+      dot.appendChild(labelSpan);
+      dot.appendChild(track);
 
       dot.addEventListener('click', () => scrollToChapter(i));
       refs.dotsContainer.appendChild(dot);
@@ -217,7 +222,7 @@
     swapTimer = setTimeout(() => {
       applyText();
       refs.copyBlock.classList.remove('is-swapping');
-    }, 150);
+    }, 140);
   }
 
   function applyDiscreteSlide(idx) {
@@ -239,14 +244,11 @@
     const refs = getRefs();
     const maxTravel = Math.max(1, stage.offsetHeight - window.innerHeight);
     const rect = stage.getBoundingClientRect();
-
-    // Progress runs 0 → 1 while scrolling past the pinned stage
     const progress = clamp(-rect.top / maxTravel, 0, 1);
 
-    // Map 0..1 across 0..(total - 1) for continuous crossfade
     const scaled = progress * (total - 1);
     const baseIdx = Math.min(Math.floor(scaled), total - 2);
-    const blend = scaled - baseIdx; // 0 → 1 between baseIdx and baseIdx + 1
+    const blend = scaled - baseIdx;
 
     // Crossfade with subtle scroll-scrubbed optical scale & drift
     slideEls.forEach((el, i) => {
@@ -256,15 +258,14 @@
 
       if (i === baseIdx) {
         opacity = 1 - blend;
-        scale = 1.0 + blend * 0.06;
-        driftY = -blend * 18;
+        scale = 1.0 + blend * 0.05;
+        driftY = -blend * 16;
       } else if (i === baseIdx + 1) {
         opacity = blend;
-        scale = 1.07 - blend * 0.07;
-        driftY = (1 - blend) * 18;
+        scale = 1.06 - blend * 0.06;
+        driftY = (1 - blend) * 16;
       }
 
-      // Ensure final slide stays crisp at 100% progress
       if (progress >= 0.999 && i === total - 1) {
         opacity = 1;
         scale = 1.0;
@@ -279,12 +280,12 @@
       }
     });
 
-    // Update chapter progress bar fills
+    // Continuous fill across all 5 visible chapter tracks
     fillEls.forEach((fill, i) => {
       if (i < baseIdx) {
         fill.style.transform = 'scaleX(1)';
       } else if (i === baseIdx) {
-        const segmentFill = progress >= 0.999 ? 1 : clamp(blend, 0.15, 1);
+        const segmentFill = progress >= 0.999 ? 1 : clamp(blend, i === 0 ? 0.22 : 0.12, 1);
         fill.style.transform = `scaleX(${segmentFill.toFixed(3)})`;
       } else if (i === total - 1 && progress >= 0.999) {
         fill.style.transform = 'scaleX(1)';
@@ -293,11 +294,10 @@
       }
     });
 
-    // Pick nearest chapter for the editorial headline block
+    // Switch editorial headline block cleanly at chapter midpoints
     const nearestIdx = Math.round(scaled);
     updateCopy(refs, nearestIdx, false);
 
-    // Subtle fade on the scroll hint after the user starts scrolling
     if (refs.scrollHintEl) {
       refs.scrollHintEl.classList.toggle('is-faded', progress > 0.08);
     }
@@ -324,20 +324,17 @@
       window.addEventListener('resize', scheduleRender, { passive: true });
     }
 
-    // Eagerly preload remaining hero slides shortly after startup so scrolling is instant
     if ('requestIdleCallback' in window) {
-      requestIdleCallback(preloadRemainingImages, { timeout: 1200 });
+      requestIdleCallback(preloadRemainingImages, { timeout: 1000 });
     } else {
-      setTimeout(preloadRemainingImages, 300);
+      setTimeout(preloadRemainingImages, 250);
     }
 
-    // Also re-sync immediately when intro prologue finishes
     document.addEventListener('intro:complete', () => {
       preloadRemainingImages();
       scheduleRender();
     });
 
-    // Keyboard chapter navigation when hero stage is in view
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement ? document.activeElement.tagName : '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -346,11 +343,8 @@
       const inHero = rect.bottom > window.innerHeight * 0.4 && rect.top < window.innerHeight * 0.6;
       if (!inHero) return;
 
-      if (e.key === 'ArrowRight') {
-        scrollToChapter(activeIndex + 1);
-      } else if (e.key === 'ArrowLeft') {
-        scrollToChapter(activeIndex - 1);
-      }
+      if (e.key === 'ArrowRight') scrollToChapter(activeIndex + 1);
+      else if (e.key === 'ArrowLeft') scrollToChapter(activeIndex - 1);
     });
   }
 

@@ -140,7 +140,7 @@
 }
 
 .hero-text .section-label {
-  color: var(--primary);
+  color: var(--gold-light);
   margin-bottom: 16px;
 }
 
@@ -633,7 +633,7 @@
 }
 
 .leadership-text .section-label {
-  color: var(--primary);
+  color: var(--gold-light);
 }
 
 .leadership-text h2 {
