@@ -5,7 +5,7 @@
 
 /* Navbar on admissions page should always show the dark background */
 .admissions-page #navbar {
-  background: rgba(10, 22, 45, 0.98);
+  background: var(--navbar-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 1px 0 rgba(201, 168, 76, 0.12);

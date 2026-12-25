@@ -120,6 +120,45 @@ async function createSignedUploadTargets(eventId, files = []) {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   KEEP-ALIVE HEALTH ROUTE (Prevents Supabase Free-tier pause)
+═══════════════════════════════════════════════════════════ */
+
+// GET /api/keep-alive — Lightweight DB ping so Supabase stays active
+router.get('/keep-alive', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  try {
+    const { error } = await supabase
+      .from('events')
+      .select('id', { head: true })
+      .limit(1);
+
+    if (error) {
+      console.error('[Keep-Alive] Supabase ping error:', error.message);
+      return res.status(503).json({
+        status: 'error',
+        db: 'unreachable',
+        message: error.message,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    return res.json({
+      status: 'ok',
+      db: 'active',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    console.error('[Keep-Alive] Exception:', err.message);
+    return res.status(500).json({
+      status: 'error',
+      db: 'error',
+      message: err.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
+/* ═══════════════════════════════════════════════════════════
    PUBLIC API ROUTES
 ═══════════════════════════════════════════════════════════ */
 

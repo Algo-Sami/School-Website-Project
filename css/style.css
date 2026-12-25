@@ -66,8 +66,9 @@
   --container-max:  1200px;
   --container-px:   16px;
 
-  /* Navbar height — used for sticky offsets (gallery filter bar, etc.) */
+  /* Navbar height & surface — shared across all pages for sticky offsets and color consistency */
   --navbar-height:  72px;
+  --navbar-bg:      rgba(15, 35, 64, 0.97);
 }
 
 /* ─── Reset & Base ───────────────────────────────────── */
@@ -83,8 +84,8 @@ html {
   scroll-padding-top: var(--navbar-height, 72px);
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
-  /* Prevent any horizontal bleed on any viewport */
+  overflow-x: clip;
+  /* Prevent any horizontal bleed on any viewport without breaking position: sticky */
   max-width: 100vw;
 }
 
@@ -93,7 +94,7 @@ body {
   color: var(--text-body);
   background-color: var(--cream);
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -509,7 +510,7 @@ button:focus-visible {
 
 body.prologue-active {
   overflow-y: scroll !important;
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
 }
 
 /* Prologue Scroll Spacer */
@@ -954,8 +955,8 @@ body.prologue-active #prologue-spacer {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #ebd082;
-  text-shadow: 0 0 12px rgba(235, 208, 130, 0.45);
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(232, 201, 110, 0.45);
   line-height: 1;
   white-space: nowrap;
 }
@@ -974,7 +975,7 @@ body.prologue-active #prologue-spacer {
 .intro-mouse-wheel {
   width: 3px;
   height: 6px;
-  background: #ebd082;
+  background: var(--gold-light);
   border-radius: 2px;
   position: absolute;
   top: 5px;
@@ -1027,7 +1028,7 @@ body.prologue-active #prologue-spacer {
 .intro-touch-arrow {
   font-size: 1.2rem;
   line-height: 1;
-  color: #ebd082;
+  color: var(--gold-light);
   animation: touch-bounce 2s ease-in-out infinite;
 }
 
@@ -1157,7 +1158,7 @@ body.intro-skip #navbar {
 }
 
 #navbar.scrolled {
-  background: rgba(15, 35, 64, 0.97);
+  background: var(--navbar-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 2px 24px rgba(0,0,0,0.25);
@@ -2246,7 +2247,7 @@ address {
   bottom: 0;
   width: 100%;
   height: 100%;
-  background: rgba(10, 22, 45, 0.97);
+  background: var(--navbar-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 0;

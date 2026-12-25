@@ -4,7 +4,7 @@
    ============================================================ */
 
 .facilities-page #navbar {
-  background: rgba(15, 35, 64, 0.98);
+  background: var(--navbar-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 1px 0 rgba(201,168,76,0.12);

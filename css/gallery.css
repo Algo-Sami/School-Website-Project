@@ -20,7 +20,7 @@
 
 /* Always show dark nav (no intro on inner pages) */
 .gallery-page #navbar {
-  background: rgba(10, 22, 45, 0.98);
+  background: var(--navbar-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 1px 0 rgba(201, 168, 76, 0.12);
@@ -335,7 +335,7 @@
 .album-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 25, 47, 0.7) 0%, rgba(10, 25, 47, 0.1) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(15, 35, 64, 0.7) 0%, rgba(15, 35, 64, 0.1) 60%, transparent 100%);
   display: flex;
   align-items: flex-end;
   padding: 20px;
@@ -788,7 +788,7 @@
 .photo-thumb-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 25, 47, 0.35);
+  background: rgba(15, 35, 64, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -870,12 +870,12 @@
 .video-card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 25, 47, 0.25);
+  background: rgba(15, 35, 64, 0.25);
   transition: background var(--t-fast);
 }
 
 .video-card:hover .video-card-overlay {
-  background: rgba(10, 25, 47, 0.45);
+  background: rgba(15, 35, 64, 0.45);
 }
 
 .video-card-play {
