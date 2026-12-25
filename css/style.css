@@ -10,37 +10,37 @@
 /* ─── Design Tokens ──────────────────────────────────── */
 
 :root {
-  /* Core palette */
-  --primary:        #1a3a5c;
-  --primary-light:  #2a5298;
-  --primary-dark:   #0f2340;
-  --gold:           #c9a84c;
-  --gold-light:     #e8c96e;
-  --gold-dark:      #a07c2e;
-  --cream:          #faf8f3;
-  --cream-dark:     #f0ece1;
+  /* Core palette — Sunlit Ivory & Sage-Teal Prestige Theme */
+  --primary:        #1e6b7b;
+  --primary-light:  #2d8ca0;
+  --primary-dark:   #154e5a;
+  --gold:           #c2913e;
+  --gold-light:     #dfba70;
+  --gold-dark:      #946b24;
+  --cream:          #fdfcfa;
+  --cream-dark:     #f2f7f7;
 
   /* Text */
-  --text-dark:      #1a1a2e;
-  --text-body:      #3d4a5c;
-  --text-muted:     #7a8899;
-  --text-light:     #b8c5d0;
+  --text-dark:      #15313a;
+  --text-body:      #3c5660;
+  --text-muted:     #607b85;
+  --text-light:     #9ab3bc;
   --text-white:     #ffffff;
 
   /* Surfaces */
   --surface:        #ffffff;
-  --surface-alt:    #f4f1ea;
+  --surface-alt:    #eef5f5;
   --surface-card:   #ffffff;
 
   /* Shadows */
-  --shadow-sm:      0 1px 4px rgba(26,58,92,0.07), 0 2px 8px rgba(26,58,92,0.05);
-  --shadow-md:      0 4px 16px rgba(26,58,92,0.10), 0 8px 32px rgba(26,58,92,0.07);
-  --shadow-lg:      0 8px 32px rgba(26,58,92,0.14), 0 16px 48px rgba(26,58,92,0.08);
-  --shadow-gold:    0 4px 24px rgba(201,168,76,0.25);
+  --shadow-sm:      0 1px 4px rgba(30,107,123,0.06), 0 2px 10px rgba(30,107,123,0.05);
+  --shadow-md:      0 4px 16px rgba(30,107,123,0.09), 0 8px 32px rgba(30,107,123,0.06);
+  --shadow-lg:      0 8px 32px rgba(30,107,123,0.12), 0 16px 48px rgba(30,107,123,0.07);
+  --shadow-gold:    0 4px 24px rgba(194,145,62,0.22);
 
   /* Borders */
-  --border:         rgba(26,58,92,0.10);
-  --border-gold:    rgba(201,168,76,0.35);
+  --border:         rgba(30,107,123,0.12);
+  --border-gold:    rgba(194,145,62,0.35);
 
   /* Radius */
   --radius-sm:      6px;
@@ -66,9 +66,9 @@
   --container-max:  1200px;
   --container-px:   16px;
 
-  /* Navbar height & surface — shared across all pages for sticky offsets and color consistency */
+  /* Navbar height & light frosted surface — shared across all pages */
   --navbar-height:  72px;
-  --navbar-bg:      rgba(15, 35, 64, 0.97);
+  --navbar-bg:      rgba(255, 255, 255, 0.96);
 }
 
 /* ─── Reset & Base ───────────────────────────────────── */
@@ -1161,7 +1161,76 @@ body.intro-skip #navbar {
   background: var(--navbar-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+  box-shadow: 0 2px 20px rgba(30, 107, 123, 0.08);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Light frosted navbar text colors (scrolled homepage & all inner pages) */
+#navbar.scrolled .nav-school-name,
+.about-page #navbar .nav-school-name,
+.admissions-page #navbar .nav-school-name,
+.contact-page #navbar .nav-school-name,
+.facilities-page #navbar .nav-school-name,
+.faculty-page #navbar .nav-school-name,
+.gallery-page #navbar .nav-school-name {
+  color: var(--text-dark);
+}
+
+#navbar.scrolled .nav-school-tagline,
+.about-page #navbar .nav-school-tagline,
+.admissions-page #navbar .nav-school-tagline,
+.contact-page #navbar .nav-school-tagline,
+.facilities-page #navbar .nav-school-tagline,
+.faculty-page #navbar .nav-school-tagline,
+.gallery-page #navbar .nav-school-tagline {
+  color: var(--gold-dark);
+}
+
+#navbar.scrolled .nav-link,
+.about-page #navbar .nav-link,
+.admissions-page #navbar .nav-link,
+.contact-page #navbar .nav-link,
+.facilities-page #navbar .nav-link,
+.faculty-page #navbar .nav-link,
+.gallery-page #navbar .nav-link {
+  color: var(--text-body);
+}
+
+#navbar.scrolled .nav-link:hover,
+.about-page #navbar .nav-link:hover,
+.admissions-page #navbar .nav-link:hover,
+.contact-page #navbar .nav-link:hover,
+.facilities-page #navbar .nav-link:hover,
+.faculty-page #navbar .nav-link:hover,
+.gallery-page #navbar .nav-link:hover,
+#navbar.scrolled .nav-link.active,
+.about-page #navbar .nav-link.active,
+.admissions-page #navbar .nav-link.active,
+.contact-page #navbar .nav-link.active,
+.facilities-page #navbar .nav-link.active,
+.faculty-page #navbar .nav-link.active,
+.gallery-page #navbar .nav-link.active {
+  color: var(--primary);
+}
+
+#navbar.scrolled .nav-hamburger:hover,
+.about-page #navbar .nav-hamburger:hover,
+.admissions-page #navbar .nav-hamburger:hover,
+.contact-page #navbar .nav-hamburger:hover,
+.facilities-page #navbar .nav-hamburger:hover,
+.faculty-page #navbar .nav-hamburger:hover,
+.gallery-page #navbar .nav-hamburger:hover {
+  background: rgba(30, 107, 123, 0.08);
+}
+
+#navbar.scrolled .nav-hamburger span,
+.about-page #navbar .nav-hamburger span,
+.admissions-page #navbar .nav-hamburger span,
+.contact-page #navbar .nav-hamburger span,
+.facilities-page #navbar .nav-hamburger span,
+.faculty-page #navbar .nav-hamburger span,
+.gallery-page #navbar .nav-hamburger span {
+  background: var(--text-dark);
 }
 
 /* Logo */
@@ -1268,19 +1337,19 @@ body.intro-skip #navbar {
   font-weight: 600;
   letter-spacing: 0.04em;
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-  color: var(--primary-dark);
+  color: #ffffff;
   cursor: pointer;
   border: none;
   transition:
     transform var(--t-fast) var(--ease-smooth),
     box-shadow var(--t-fast) var(--ease-smooth);
-  box-shadow: 0 3px 12px rgba(201,168,76,0.4);
+  box-shadow: 0 3px 12px rgba(194,145,62,0.35);
   text-decoration: none;
 }
 
 .nav-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(201,168,76,0.55);
+  box-shadow: 0 6px 20px rgba(194,145,62,0.45);
 }
 
 .nav-cta:active,
@@ -1425,8 +1494,8 @@ body.intro-skip #navbar {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(10,25,47,0.70) 0%, rgba(10,25,47,0.30) 48%, rgba(10,25,47,0.04) 75%, transparent 100%),
-    linear-gradient(to top, rgba(10,25,47,0.55) 0%, transparent 45%);
+    linear-gradient(to right, rgba(21,78,90,0.68) 0%, rgba(21,78,90,0.28) 48%, rgba(21,78,90,0.04) 75%, transparent 100%),
+    linear-gradient(to top, rgba(21,78,90,0.50) 0%, transparent 45%);
   z-index: 1;
   pointer-events: none;
 }
@@ -2247,7 +2316,7 @@ address {
   bottom: 0;
   width: 100%;
   height: 100%;
-  background: var(--navbar-bg);
+  background: var(--cream);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 0;
@@ -2303,7 +2372,7 @@ address {
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--text-white);
+  color: var(--text-dark);
   line-height: 1.25;
   max-width: 160px;
 }
@@ -2312,9 +2381,9 @@ address {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-white);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-dark);
   font-size: 1.4rem;
   display: flex;
   align-items: center;
@@ -2327,8 +2396,8 @@ address {
 }
 
 .nav-drawer-close:hover {
-  background: rgba(201, 168, 76, 0.2);
-  color: var(--gold-light);
+  background: rgba(30, 107, 123, 0.12);
+  color: var(--primary);
 }
 
 /* Drawer navigation links */
@@ -2342,9 +2411,9 @@ address {
 .nav-drawer .nav-link {
   font-size: 1.25rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-dark);
   padding: 18px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border);
   border-radius: 0;
   display: flex;
   align-items: center;
@@ -2365,11 +2434,11 @@ address {
 .nav-drawer .nav-link-arrow {
   color: var(--gold);
   font-size: 1rem;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .nav-drawer .nav-link:hover {
-  color: var(--gold-light);
+  color: var(--primary);
   /* Use transform instead of padding-left to avoid layout thrash */
   transform: translateX(6px);
 }
