@@ -91,7 +91,7 @@
 /* ─── Hero Section ───────────────────────────────────── */
 
 #contact-hero {
-  background: radial-gradient(circle at 30% 30%, var(--primary) 0%, var(--primary-dark) 100%);
+  background: radial-gradient(circle at 30% 30%, var(--primary-dark) 0%, #081222 100%);
   padding-top: clamp(100px, 12vw, 150px);
   padding-bottom: clamp(50px, 7vw, 90px);
   position: relative;
@@ -696,7 +696,7 @@ textarea.form-control {
 /* ─── Final Contact CTA ──────────────────────────────── */
 
 #contact-final-cta {
-  background: radial-gradient(circle at 70% 70%, var(--primary) 0%, var(--primary-dark) 100%);
+  background: radial-gradient(circle at 70% 70%, var(--primary-dark) 0%, #050d18 100%);
   color: var(--text-white);
   text-align: center;
   position: relative;

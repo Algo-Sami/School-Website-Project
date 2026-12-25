@@ -52,7 +52,7 @@
 
 /* ─── Hero Section ───────────────────────────────────── */
 #faculty-hero {
-  background: radial-gradient(circle at 30% 30%, var(--primary) 0%, var(--primary-dark) 100%);
+  background: radial-gradient(circle at 30% 30%, var(--primary-dark) 0%, #081222 100%);
   padding-top: clamp(100px, 12vw, 150px);
   padding-bottom: clamp(60px, 8vw, 100px);
   position: relative;

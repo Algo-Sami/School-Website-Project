@@ -10,67 +10,65 @@
 /* ─── Design Tokens ──────────────────────────────────── */
 
 :root {
-  /* Core palette — Authentic University Editorial Theme */
-  --primary:          #002147;
-  --primary-light:    #163e6c;
-  --primary-dark:     #001630;
-  --gold:             #c8a248;
-  --gold-light:       #e4c46f;
-  --gold-dark:        #8b6d1f;
-  --accent-blue:      #c8a248;
-  --accent-blue-dark: #b38e34;
-  --cream:            #ffffff;
-  --cream-dark:       #f5f3ee;
+  /* Core palette */
+  --primary:        #1a3a5c;
+  --primary-light:  #2a5298;
+  --primary-dark:   #0f2340;
+  --gold:           #c9a84c;
+  --gold-light:     #e8c96e;
+  --gold-dark:      #a07c2e;
+  --cream:          #faf8f3;
+  --cream-dark:     #f0ece1;
 
   /* Text */
-  --text-dark:        #002147;
-  --text-body:        #2c3a47;
-  --text-muted:       #5a6875;
-  --text-light:       #9aa8b8;
-  --text-white:       #ffffff;
+  --text-dark:      #1a1a2e;
+  --text-body:      #3d4a5c;
+  --text-muted:     #7a8899;
+  --text-light:     #b8c5d0;
+  --text-white:     #ffffff;
 
   /* Surfaces */
-  --surface:          #ffffff;
-  --surface-alt:      #f4f2ed;
-  --surface-card:     #ffffff;
+  --surface:        #ffffff;
+  --surface-alt:    #f4f1ea;
+  --surface-card:   #ffffff;
 
-  /* Shadows — restrained editorial elevation */
-  --shadow-sm:        0 1px 3px rgba(0,33,71,0.06), 0 1px 2px rgba(0,33,71,0.04);
-  --shadow-md:        0 4px 14px rgba(0,33,71,0.08), 0 2px 6px rgba(0,33,71,0.05);
-  --shadow-lg:        0 10px 28px rgba(0,33,71,0.12), 0 4px 10px rgba(0,33,71,0.06);
-  --shadow-gold:      0 3px 14px rgba(0,33,71,0.12);
+  /* Shadows */
+  --shadow-sm:      0 1px 4px rgba(26,58,92,0.07), 0 2px 8px rgba(26,58,92,0.05);
+  --shadow-md:      0 4px 16px rgba(26,58,92,0.10), 0 8px 32px rgba(26,58,92,0.07);
+  --shadow-lg:      0 8px 32px rgba(26,58,92,0.14), 0 16px 48px rgba(26,58,92,0.08);
+  --shadow-gold:    0 4px 24px rgba(201,168,76,0.25);
 
   /* Borders */
-  --border:           #dedbd4;
-  --border-gold:      rgba(240,205,70,0.65);
+  --border:         rgba(26,58,92,0.10);
+  --border-gold:    rgba(201,168,76,0.35);
 
-  /* Radius — crisp architectural editorial corners */
-  --radius-sm:        2px;
-  --radius-md:        4px;
-  --radius-lg:        6px;
-  --radius-xl:        8px;
+  /* Radius */
+  --radius-sm:      6px;
+  --radius-md:      12px;
+  --radius-lg:      20px;
+  --radius-xl:      32px;
 
   /* Typography scale */
-  --font-display:     'Playfair Display', Georgia, serif;
-  --font-accent:      'Cormorant Garamond', Georgia, serif;
-  --font-body:        'Inter', system-ui, sans-serif;
+  --font-display:   'Playfair Display', Georgia, serif;
+  --font-accent:    'Cormorant Garamond', Georgia, serif;
+  --font-body:      'Inter', system-ui, sans-serif;
 
   /* Transitions */
-  --ease-smooth:      cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce:      cubic-bezier(0.34, 1.56, 0.64, 1);
-  --t-fast:           0.18s;
-  --t-med:            0.35s;
-  --t-slow:           0.6s;
+  --ease-smooth:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast:         0.18s;
+  --t-med:          0.35s;
+  --t-slow:         0.6s;
 
   /* Spacing — defined here as a base; overridden per-breakpoint below */
-  --section-py:       clamp(40px, 10vw, 56px);
-  --section-py-sm:    clamp(28px, 7vw, 40px);
-  --container-max:    1200px;
-  --container-px:     16px;
+  --section-py:     clamp(40px, 10vw, 56px);
+  --section-py-sm:  clamp(28px, 7vw, 40px);
+  --container-max:  1200px;
+  --container-px:   16px;
 
-  /* Navbar height & crisp light bar surface — shared across all pages */
-  --navbar-height:    72px;
-  --navbar-bg:        rgba(255, 255, 255, 0.97);
+  /* Navbar height & surface — shared across all pages for sticky offsets and color consistency */
+  --navbar-height:  72px;
+  --navbar-bg:      rgba(15, 35, 64, 0.97);
 }
 
 /* ─── Reset & Base ───────────────────────────────────── */
@@ -1163,76 +1161,7 @@ body.intro-skip #navbar {
   background: var(--navbar-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 2px 20px rgba(30, 107, 123, 0.08);
-  border-bottom: 1px solid var(--border);
-}
-
-/* Light frosted navbar text colors (scrolled homepage & all inner pages) */
-#navbar.scrolled .nav-school-name,
-.about-page #navbar .nav-school-name,
-.admissions-page #navbar .nav-school-name,
-.contact-page #navbar .nav-school-name,
-.facilities-page #navbar .nav-school-name,
-.faculty-page #navbar .nav-school-name,
-.gallery-page #navbar .nav-school-name {
-  color: var(--text-dark);
-}
-
-#navbar.scrolled .nav-school-tagline,
-.about-page #navbar .nav-school-tagline,
-.admissions-page #navbar .nav-school-tagline,
-.contact-page #navbar .nav-school-tagline,
-.facilities-page #navbar .nav-school-tagline,
-.faculty-page #navbar .nav-school-tagline,
-.gallery-page #navbar .nav-school-tagline {
-  color: var(--gold-dark);
-}
-
-#navbar.scrolled .nav-link,
-.about-page #navbar .nav-link,
-.admissions-page #navbar .nav-link,
-.contact-page #navbar .nav-link,
-.facilities-page #navbar .nav-link,
-.faculty-page #navbar .nav-link,
-.gallery-page #navbar .nav-link {
-  color: var(--text-body);
-}
-
-#navbar.scrolled .nav-link:hover,
-.about-page #navbar .nav-link:hover,
-.admissions-page #navbar .nav-link:hover,
-.contact-page #navbar .nav-link:hover,
-.facilities-page #navbar .nav-link:hover,
-.faculty-page #navbar .nav-link:hover,
-.gallery-page #navbar .nav-link:hover,
-#navbar.scrolled .nav-link.active,
-.about-page #navbar .nav-link.active,
-.admissions-page #navbar .nav-link.active,
-.contact-page #navbar .nav-link.active,
-.facilities-page #navbar .nav-link.active,
-.faculty-page #navbar .nav-link.active,
-.gallery-page #navbar .nav-link.active {
-  color: var(--primary);
-}
-
-#navbar.scrolled .nav-hamburger:hover,
-.about-page #navbar .nav-hamburger:hover,
-.admissions-page #navbar .nav-hamburger:hover,
-.contact-page #navbar .nav-hamburger:hover,
-.facilities-page #navbar .nav-hamburger:hover,
-.faculty-page #navbar .nav-hamburger:hover,
-.gallery-page #navbar .nav-hamburger:hover {
-  background: rgba(30, 107, 123, 0.08);
-}
-
-#navbar.scrolled .nav-hamburger span,
-.about-page #navbar .nav-hamburger span,
-.admissions-page #navbar .nav-hamburger span,
-.contact-page #navbar .nav-hamburger span,
-.facilities-page #navbar .nav-hamburger span,
-.faculty-page #navbar .nav-hamburger span,
-.gallery-page #navbar .nav-hamburger span {
-  background: var(--text-dark);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.25);
 }
 
 /* Logo */
@@ -1339,19 +1268,19 @@ body.intro-skip #navbar {
   font-weight: 600;
   letter-spacing: 0.04em;
   background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
-  color: #ffffff;
+  color: var(--primary-dark);
   cursor: pointer;
   border: none;
   transition:
     transform var(--t-fast) var(--ease-smooth),
     box-shadow var(--t-fast) var(--ease-smooth);
-  box-shadow: 0 3px 12px rgba(194,145,62,0.35);
+  box-shadow: 0 3px 12px rgba(201,168,76,0.4);
   text-decoration: none;
 }
 
 .nav-cta:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(194,145,62,0.45);
+  box-shadow: 0 6px 20px rgba(201,168,76,0.55);
 }
 
 .nav-cta:active,
@@ -1496,8 +1425,8 @@ body.intro-skip #navbar {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to right, rgba(21,78,90,0.68) 0%, rgba(21,78,90,0.28) 48%, rgba(21,78,90,0.04) 75%, transparent 100%),
-    linear-gradient(to top, rgba(21,78,90,0.50) 0%, transparent 45%);
+    linear-gradient(to right, rgba(10,25,47,0.70) 0%, rgba(10,25,47,0.30) 48%, rgba(10,25,47,0.04) 75%, transparent 100%),
+    linear-gradient(to top, rgba(10,25,47,0.55) 0%, transparent 45%);
   z-index: 1;
   pointer-events: none;
 }
@@ -2318,7 +2247,7 @@ address {
   bottom: 0;
   width: 100%;
   height: 100%;
-  background: var(--cream);
+  background: var(--navbar-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 0;
@@ -2374,7 +2303,7 @@ address {
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: var(--text-white);
   line-height: 1.25;
   max-width: 160px;
 }
@@ -2383,9 +2312,9 @@ address {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-white);
   font-size: 1.4rem;
   display: flex;
   align-items: center;
@@ -2398,8 +2327,8 @@ address {
 }
 
 .nav-drawer-close:hover {
-  background: rgba(30, 107, 123, 0.12);
-  color: var(--primary);
+  background: rgba(201, 168, 76, 0.2);
+  color: var(--gold-light);
 }
 
 /* Drawer navigation links */
@@ -2413,9 +2342,9 @@ address {
 .nav-drawer .nav-link {
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--text-dark);
+  color: rgba(255, 255, 255, 0.85);
   padding: 18px 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 0;
   display: flex;
   align-items: center;
@@ -2436,11 +2365,11 @@ address {
 .nav-drawer .nav-link-arrow {
   color: var(--gold);
   font-size: 1rem;
-  opacity: 0.85;
+  opacity: 0.7;
 }
 
 .nav-drawer .nav-link:hover {
-  color: var(--primary);
+  color: var(--gold-light);
   /* Use transform instead of padding-left to avoid layout thrash */
   transform: translateX(6px);
 }
@@ -3872,274 +3801,68 @@ address {
 
 
 /* ═══════════════════════════════════════════════════════
-   UNIVERSITY EDITORIAL DESIGN SYSTEM & SCROLL-DRIVEN HERO
-   Seamless header, crisp antique gold, full-bleed photo
-   storytelling — built to feel authentic, not AI-generated
+   MODERN TACTILE SKEUOMORPHISM LAYER
+   Preserves 100% of the original layout & navy/gold/cream
+   palette while adding physical bevels, raised hardware
+   buttons, recessed inset tracks/wells, and press physics.
    ═══════════════════════════════════════════════════════ */
 
-/* ── Top Scroll Progress Hairline ── */
-#scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2.5px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left center;
-  z-index: 1200;
-  pointer-events: none;
-  will-change: transform;
+:root {
+  /* Tactile lighting tokens (top-left light source) */
+  --skeuo-surface-light: linear-gradient(180deg, #ffffff 0%, #f4f1ea 100%);
+  --skeuo-surface-cream: linear-gradient(180deg, #fdfcf9 0%, #eeeae0 100%);
+  --skeuo-surface-navy:  linear-gradient(180deg, #21466d 0%, #142f4f 100%);
+  --skeuo-surface-gold:  linear-gradient(180deg, #edd382 0%, #cfa94b 52%, #b89134 100%);
+  --skeuo-well-bg:       linear-gradient(180deg, #e7e2d6 0%, #f6f3ec 100%);
+
+  /* Raised bevel & grounded contact shadows */
+  --skeuo-raise-sm:
+    0 2px 4px rgba(15, 35, 64, 0.10),
+    0 4px 10px rgba(15, 35, 64, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 35, 64, 0.07);
+
+  --skeuo-raise-md:
+    0 3px 6px rgba(15, 35, 64, 0.10),
+    0 10px 24px rgba(15, 35, 64, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -2px 0 rgba(15, 35, 64, 0.06);
+
+  --skeuo-raise-lg:
+    0 6px 14px rgba(15, 35, 64, 0.12),
+    0 16px 36px rgba(15, 35, 64, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(15, 35, 64, 0.08);
+
+  --skeuo-raise-gold:
+    0 3px 6px rgba(15, 35, 64, 0.22),
+    0 6px 16px rgba(160, 124, 46, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2px 0 rgba(122, 91, 20, 0.35);
+
+  --skeuo-press:
+    inset 0 2px 5px rgba(15, 35, 64, 0.24),
+    inset 0 1px 2px rgba(15, 35, 64, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+
+  --skeuo-well:
+    inset 0 2px 5px rgba(15, 35, 64, 0.14),
+    inset 0 1px 2px rgba(15, 35, 64, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.92);
+
+  --skeuo-well-dark:
+    inset 0 2px 6px rgba(0, 0, 0, 0.42),
+    inset 0 1px 2px rgba(0, 0, 0, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.10);
+
+  --skeuo-knob:
+    0 3px 6px rgba(15, 35, 64, 0.14),
+    0 6px 14px rgba(15, 35, 64, 0.10),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -2px 3px rgba(15, 35, 64, 0.08);
 }
 
-/* ── Crisp Architectural Buttons ── */
-.btn {
-  border-radius: 2px;
-  letter-spacing: 0.02em;
-  font-weight: 600;
-}
-
-.btn::after {
-  display: none;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
-}
-
-.btn-primary {
-  background: var(--gold);
-  color: var(--primary-dark);
-  box-shadow: none;
-}
-
-.btn-primary:hover {
-  background: var(--gold-light);
-  color: var(--primary-dark);
-  box-shadow: 0 4px 16px rgba(0, 22, 48, 0.22);
-}
-
-.btn-outline {
-  background: transparent;
-  border: 1.5px solid rgba(255, 255, 255, 0.65);
-  color: #ffffff;
-}
-
-.btn-outline:hover {
-  background: #ffffff;
-  color: var(--primary);
-  border-color: #ffffff;
-}
-
-.btn-outline-dark {
-  background: transparent;
-  border: 1.5px solid var(--primary);
-  color: var(--primary);
-}
-
-.btn-outline-dark:hover {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-/* ── Refined Editorial Section Labels (hairline + uppercase) ── */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: none;
-  color: var(--gold-dark);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 0;
-  border-radius: 0;
-  margin-bottom: 14px;
-}
-
-.section-label::before {
-  content: '';
-  display: inline-block;
-  width: 24px;
-  height: 1.5px;
-  background: var(--gold);
-  flex-shrink: 0;
-}
-
-.section-label--light {
-  background: none;
-  color: var(--gold-light);
-}
-
-.section-title {
-  font-weight: 600;
-  color: var(--primary);
-  letter-spacing: -0.015em;
-}
-
-.section-title em {
-  color: var(--primary-light);
-  font-style: italic;
-}
-
-.gold-rule {
-  height: 2px;
-  width: 48px;
-  background: var(--gold);
-  border-radius: 0;
-}
-
-/* ═══════════════════════════════════════════════════════
-   SINGLE-PLANE UNIVERSITY HEADER
-   Full school name left · All 7 links cleanly flush right
-   No floating boxes, no duplicated Admissions button
-   ═══════════════════════════════════════════════════════ */
-
-/* Keep desktop header clean: hide duplicated CTA box inside #navbar
-   (Admissions is already cleanly listed in the right nav + mobile drawer) */
-@media (min-width: 992px) {
-  #navbar .nav-cta {
-    display: none !important;
-  }
-
-  #navbar {
-    padding-inline: clamp(28px, 4vw, 56px);
-    gap: 32px;
-  }
-
-  #navbar .nav-menu {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: clamp(14px, 1.8vw, 28px);
-    background: none;
-    padding: 0;
-    box-shadow: none;
-  }
-
-  #navbar .nav-link {
-    padding: 8px 0;
-    font-size: 0.87rem;
-    font-weight: 500;
-    letter-spacing: 0.015em;
-    border-radius: 0;
-    background: none;
-    white-space: nowrap;
-  }
-
-  #navbar .nav-link::after {
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1.5px;
-    transform: scaleX(0);
-    transform-origin: left center;
-    border-radius: 0;
-  }
-
-  #navbar .nav-link:hover::after,
-  #navbar .nav-link.active::after {
-    transform: scaleX(1);
-  }
-}
-
-/* Full school name lockup — crisp, dignified, never abbreviated */
-#navbar .nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: none !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-  flex-shrink: 0;
-}
-
-#navbar .nav-logo-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 22, 48, 0.25);
-}
-
-#navbar .nav-school-name {
-  font-family: var(--font-display);
-  font-size: clamp(0.84rem, 1.15vw, 1.04rem);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-#navbar .nav-school-tagline {
-  font-family: var(--font-body);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-top: 2px;
-}
-
-/* Keep full school name crisp on small mobile without clipping */
-@media (max-width: 520px) {
-  #navbar .nav-logo-icon {
-    width: 38px;
-    height: 38px;
-  }
-
-  #navbar .nav-school-name {
-    font-size: 0.8rem;
-    white-space: normal;
-    max-width: 210px;
-  }
-
-  #navbar .nav-school-tagline {
-    font-size: 0.56rem;
-    letter-spacing: 0.1em;
-  }
-}
-
-/* Homepage top state — seamless dark top vignette over full-bleed hero */
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) {
-  background: linear-gradient(to bottom, rgba(0, 20, 44, 0.84) 0%, rgba(0, 20, 44, 0.46) 62%, transparent 100%);
-  box-shadow: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  padding-top: 16px;
-  padding-bottom: 16px;
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-school-name {
-  color: #ffffff;
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-school-tagline {
-  color: var(--gold-light);
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link:hover,
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link.active {
-  color: #ffffff;
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-link::after {
-  background: var(--gold-light);
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-hamburger {
-  background: none;
-  padding: 8px;
-  box-shadow: none;
-}
-
-body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-page):not(.faculty-page):not(.gallery-page) #navbar:not(.scrolled) .nav-hamburger span {
-  background: #ffffff;
-}
-
-/* Scrolled homepage & all inner pages — crisp solid white institutional bar */
+/* ── Machined Tactile Header & Footer Bevels ── */
 #navbar.scrolled,
 .about-page #navbar,
 .admissions-page #navbar,
@@ -4147,463 +3870,405 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
 .facilities-page #navbar,
 .faculty-page #navbar,
 .gallery-page #navbar {
-  background: #ffffff;
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 14px rgba(0, 33, 71, 0.06);
-  padding-top: 13px;
-  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 4px 18px rgba(7, 18, 36, 0.36),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-#navbar.scrolled .nav-school-name,
-.about-page #navbar .nav-school-name,
-.admissions-page #navbar .nav-school-name,
-.contact-page #navbar .nav-school-name,
-.facilities-page #navbar .nav-school-name,
-.faculty-page #navbar .nav-school-name,
-.gallery-page #navbar .nav-school-name {
-  color: var(--primary);
+.nav-logo-icon,
+.footer-logo-icon {
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 2px rgba(201, 168, 76, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-#navbar.scrolled .nav-school-tagline,
-.about-page #navbar .nav-school-tagline,
-.admissions-page #navbar .nav-school-tagline,
-.contact-page #navbar .nav-school-tagline,
-.facilities-page #navbar .nav-school-tagline,
-.faculty-page #navbar .nav-school-tagline,
-.gallery-page #navbar .nav-school-tagline {
-  color: var(--gold-dark);
+#footer {
+  border-top: 1px solid rgba(201, 168, 76, 0.32);
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
-#navbar.scrolled .nav-link,
-.about-page #navbar .nav-link,
-.admissions-page #navbar .nav-link,
-.contact-page #navbar .nav-link,
-.facilities-page #navbar .nav-link,
-.faculty-page #navbar .nav-link,
-.gallery-page #navbar .nav-link {
-  color: var(--text-body);
+/* ── Recessed Stats Bar & Engraved Gold Accent Rule ── */
+#stats {
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.32),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.26),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+  border-top: 1px solid rgba(201, 168, 76, 0.35);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.35);
 }
 
-#navbar.scrolled .nav-link:hover,
-.about-page #navbar .nav-link:hover,
-.admissions-page #navbar .nav-link:hover,
-.contact-page #navbar .nav-link:hover,
-.facilities-page #navbar .nav-link:hover,
-.faculty-page #navbar .nav-link:hover,
-.gallery-page #navbar .nav-link:hover,
-#navbar.scrolled .nav-link.active,
-.about-page #navbar .nav-link.active,
-.admissions-page #navbar .nav-link.active,
-.contact-page #navbar .nav-link.active,
-.facilities-page #navbar .nav-link.active,
-.faculty-page #navbar .nav-link.active,
-.gallery-page #navbar .nav-link.active {
-  color: var(--primary);
+.gold-rule {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #f0d787 0%, #c9a84c 55%, #a07c2e 100%);
+  box-shadow:
+    0 1px 2px rgba(15, 35, 64, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-#navbar.scrolled .nav-link::after,
-.about-page #navbar .nav-link::after,
-.admissions-page #navbar .nav-link::after,
-.contact-page #navbar .nav-link::after,
-.facilities-page #navbar .nav-link::after,
-.faculty-page #navbar .nav-link::after,
-.gallery-page #navbar .nav-link::after {
-  background: var(--gold);
+/* ── Physical Tactile Buttons (Machined Press Physics) ── */
+.btn,
+.nav-cta {
+  transition:
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 200ms ease,
+    color 200ms ease;
 }
 
-/* Mobile drawer CTA */
-.nav-drawer .nav-cta {
-  display: flex;
-  background: var(--primary);
-  color: #ffffff;
-  border-radius: 2px;
-}
-
-/* ═══════════════════════════════════════════════════════
-   SCROLL-DRIVEN PINNED HERO SHOWCASE
-   Clean upper photo · Velvet lower scrim · Tight serif
-   5 real campus chapters synced with scroll + crisp bar
-   ═══════════════════════════════════════════════════════ */
-
-.hero-scroll-stage {
-  position: relative;
-  height: 360vh;
-  background: var(--primary-dark);
-}
-
-.hero-scroll-stage #hero {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  min-height: 580px;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  background: var(--primary-dark);
-}
-
-.hero-scroll-stage .hero-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: visible;
-  transition: none;
-  will-change: opacity;
-  pointer-events: none;
-}
-
-.hero-scroll-stage .hero-slide.active {
-  opacity: 1;
-}
-
-.hero-scroll-stage .hero-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform-origin: center center;
-  will-change: transform;
-  animation: none !important;
-}
-
-/* Photographic velvet scrim: keeps upper signboard/sky crisp, frames bottom headline */
-.hero-scroll-stage .hero-overlay {
-  background:
-    linear-gradient(to top, rgba(0, 18, 40, 0.94) 0%, rgba(0, 22, 48, 0.72) 26%, rgba(0, 22, 48, 0.22) 52%, rgba(0, 22, 48, 0.04) 75%, rgba(0, 20, 44, 0.34) 100%),
-    linear-gradient(to right, rgba(0, 18, 40, 0.62) 0%, rgba(0, 18, 40, 0.22) 45%, transparent 78%);
-}
-
-/* Lower-left editorial headline block — tight so signboard stays visible above */
-.hero-scroll-stage .hero-content {
-  padding-inline: clamp(24px, 4vw, 56px);
-  padding-bottom: clamp(86px, 11vh, 112px);
-  width: 100%;
-  max-width: 1360px;
-  margin-inline: auto;
-}
-
-.hero-scroll-stage .hero-inner {
-  max-width: 580px;
-  text-align: left;
-  align-items: flex-start;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Understated hairline + uppercase institutional metadata */
-.hero-scroll-stage .hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: none;
-  color: var(--gold-light);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 0;
-  border-radius: 0;
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-
-.hero-scroll-stage .hero-label::before {
-  content: '';
-  display: inline-block;
-  width: 28px;
-  height: 1.5px;
-  background: var(--gold);
-  flex-shrink: 0;
-}
-
-/* Refined, poised 2-line serif headline (never blocks upper campus photo) */
-.hero-scroll-stage .hero-headline {
-  font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.4vw, 3rem);
-  font-weight: 500;
-  color: #ffffff;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  margin-bottom: 12px;
-  text-shadow: 0 2px 14px rgba(0, 14, 32, 0.35);
-}
-
-.hero-scroll-stage .hero-headline em {
-  font-style: italic;
-  color: var(--gold-light);
-}
-
-.hero-scroll-stage .hero-sub {
-  font-family: var(--font-body);
-  font-size: clamp(0.92rem, 1.35vw, 1.02rem);
-  color: rgba(255, 255, 255, 0.88);
-  font-weight: 400;
-  line-height: 1.62;
-  max-width: 500px;
-  text-align: left;
-  margin-bottom: 22px;
-}
-
-.hero-scroll-stage .hero-ctas {
-  flex-direction: row;
-  align-items: center;
-  width: auto;
-  max-width: 100%;
-  gap: 22px;
-  flex-wrap: wrap;
-}
-
-.hero-scroll-stage .hero-ctas .btn-primary {
-  width: auto;
-  min-height: 44px;
-  padding: 11px 22px;
-  font-size: 0.88rem;
-  border-radius: 2px;
-  background: var(--gold);
+.btn-primary,
+.nav-cta {
+  background: var(--skeuo-surface-gold);
+  border: 1px solid #9e7a28;
   color: var(--primary-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: var(--skeuo-raise-gold);
 }
 
-.hero-scroll-stage .hero-ctas .btn-primary:hover {
-  background: var(--gold-light);
-  color: var(--primary-dark);
+.btn-primary:hover,
+.nav-cta:hover {
+  background: linear-gradient(180deg, #f4de95 0%, #d8b358 55%, #c1993a 100%);
+  box-shadow:
+    0 5px 10px rgba(15, 35, 64, 0.24),
+    0 10px 22px rgba(160, 124, 46, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 0 rgba(122, 91, 20, 0.32);
+  transform: translateY(-1px);
 }
 
-/* Understated editorial text link for secondary hero action */
-.hero-scroll-stage .hero-link-quiet {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-  padding: 4px 0;
-  transition: color 0.2s ease, border-color 0.2s ease;
+.btn-primary:active,
+.btn-primary[data-pressed],
+.nav-cta:active,
+.nav-cta[data-pressed] {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 6px rgba(92, 66, 10, 0.45),
+    inset 0 1px 2px rgba(92, 66, 10, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.hero-scroll-stage .hero-link-quiet:hover {
-  color: var(--gold-light);
-  border-color: var(--gold-light);
+.btn-outline-dark {
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(26, 58, 92, 0.26);
+  color: var(--primary);
+  box-shadow: var(--skeuo-raise-sm);
 }
 
-/* Smooth chapter text transition synced to scroll */
-.hero-copy-swap {
-  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.hero-copy-swap.is-swapping {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-/* Bottom Chapter Progress Rail — FIXED visible tracks & clickable chapter tabs */
-.hero-chapter-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  background: rgba(0, 18, 40, 0.78);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.hero-chapter-bar-inner {
-  max-width: 1360px;
-  margin-inline: auto;
-  padding: 12px clamp(24px, 4vw, 56px) 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.hero-chapter-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.hero-chapter-count {
-  color: var(--gold-light);
-  font-size: 0.76rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
-
-.hero-chapter-title {
-  color: rgba(255, 255, 255, 0.86);
-  text-transform: uppercase;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.hero-scroll-stage .hero-indicators {
-  position: static;
-  transform: none;
-  left: auto;
-  bottom: auto;
-  flex: 1;
-  max-width: 620px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  align-items: end;
-}
-
-/* Generous clickable button containing a razor-sharp 2px bar + label */
-.hero-scroll-stage .hero-dot {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 6px;
-  width: 100% !important;
-  height: auto !important;
-  min-width: 0 !important;
-  min-height: 28px;
-  padding: 4px 0 6px !important;
-  background: none !important;
-  border: none;
-  border-radius: 0;
-  cursor: pointer;
-  text-align: left;
-  box-sizing: border-box;
-}
-
-.hero-dot-label {
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-  transition: color 0.25s ease;
-}
-
-.hero-scroll-stage .hero-dot:hover .hero-dot-label,
-.hero-scroll-stage .hero-dot.active .hero-dot-label {
+.btn-outline-dark:hover {
+  background: var(--skeuo-surface-navy);
+  border-color: var(--primary-dark);
   color: #ffffff;
+  box-shadow:
+    0 4px 12px rgba(15, 35, 64, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
 }
 
-.hero-dot-track {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.28);
-  overflow: hidden;
+.btn-outline-dark:active,
+.btn-outline-dark[data-pressed] {
+  transform: translateY(1px);
+  box-shadow: var(--skeuo-press);
 }
 
-.hero-dot-fill {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--gold-light);
-  transform-origin: left center;
-  transform: scaleX(0);
-  will-change: transform;
-  pointer-events: none;
+.btn-outline,
+.btn-outline-light {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
-.hero-scroll-stage .hero-scroll-hint {
-  position: static;
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: opacity 0.3s ease;
+.btn-outline:active,
+.btn-outline-light:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
-.hero-scroll-stage .hero-scroll-hint.is-faded {
-  opacity: 0.22;
+.btn-whatsapp-solid {
+  background: linear-gradient(180deg, #32de73 0%, #22b859 100%);
+  border: 1px solid #1a9447;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 3px 6px rgba(15, 35, 64, 0.18),
+    0 6px 14px rgba(34, 184, 89, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(16, 110, 50, 0.32);
 }
 
-/* Mobile adjustments for pinned hero */
-@media (max-width: 900px) {
-  .hero-dot-label {
-    display: none;
-  }
+.btn-whatsapp-solid:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(16, 110, 50, 0.48);
+}
 
-  .hero-scroll-stage .hero-dot {
-    min-height: 22px;
-    justify-content: center;
-  }
+/* ── Tactile Recessed Hero Dots & Raised Active Gold LED ── */
+.hero-dot {
+  box-shadow: var(--skeuo-well-dark);
+  border-radius: 99px;
+}
 
-  .hero-chapter-bar-inner {
-    padding-inline: 20px;
-    gap: 14px;
-  }
+.hero-dot.active {
+  background: linear-gradient(180deg, #f3dc8d 0%, #c9a84c 100%);
+  box-shadow:
+    0 0 8px rgba(232, 201, 110, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* ── Tactile Raised Ceramic Cards (All Public Pages) ── */
+.why-card,
+.stat-card,
+.stat-block,
+.value-card,
+.pillar-item,
+.timeline-content,
+.faculty-card,
+.album-card,
+.grid-card,
+.life-card,
+.feat-item,
+.reason-card,
+.eligibility-card,
+.process-step,
+.form-instruction-panel,
+.form-doc-card,
+.faq-item,
+.campus-address-card,
+.form-decor-box,
+.social-card,
+.next-step-item {
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid rgba(15, 35, 64, 0.09);
+  outline-offset: -1px;
+  box-shadow: var(--skeuo-raise-md);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-card:hover,
+.value-card:hover,
+.faculty-card:hover,
+.album-card:hover,
+.grid-card:hover,
+.life-card:hover,
+.reason-card:hover,
+.eligibility-card:hover,
+.social-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--skeuo-raise-lg);
+}
+
+/* Keep dark-surface stat blocks crisp with dark bevels */
+.principal-portrait,
+.principal-avatar {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ── Machined Circular / Squircle Icon Dials (like plugin knobs) ── */
+.why-card-icon,
+.value-icon,
+.feat-icon-wrap,
+.grid-card-icon,
+.life-card-icon,
+.safety-icon-wrap,
+.info-icon-wrap,
+.social-card-icon,
+.form-instruction-icon,
+.faq-icon,
+.timeline-marker {
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(15, 35, 64, 0.08);
+  box-shadow: var(--skeuo-knob);
+}
+
+.why-card-icon:hover,
+.value-icon:hover,
+.social-card-icon:hover {
+  box-shadow:
+    0 4px 10px rgba(15, 35, 64, 0.16),
+    0 8px 18px rgba(201, 168, 76, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 3px rgba(15, 35, 64, 0.08);
+}
+
+/* ── Recessed Segmented Switch Wells (matches reference "Fast | Slow | Auto") ── */
+#filter-wrap,
+.filter-wrap {
+  background: var(--skeuo-well-bg);
+  padding: 6px;
+  border-radius: 99px;
+  border: 1px solid rgba(15, 35, 64, 0.08);
+  box-shadow: var(--skeuo-well);
+  gap: 4px;
 }
 
 @media (max-width: 767px) {
-  .hero-scroll-stage {
-    height: 320vh;
-  }
-
-  .hero-scroll-stage .hero-content {
-    padding-inline: 20px;
-    padding-bottom: 78px;
-  }
-
-  .hero-scroll-stage .hero-headline {
-    font-size: clamp(1.65rem, 6.2vw, 2.2rem);
-  }
-
-  .hero-chapter-title,
-  .hero-scroll-stage .hero-scroll-hint {
-    display: none;
-  }
-
-  .hero-scroll-stage .hero-ctas {
-    gap: 16px;
-  }
-
-  .hero-scroll-stage .hero-ctas .btn-primary {
-    padding: 10px 18px;
-    font-size: 0.85rem;
+  #filter-wrap,
+  .filter-wrap {
+    border-radius: 18px;
   }
 }
 
-/* ── Restrained Institutional Stats & Cards ── */
-#stats {
-  background: var(--primary);
-  border-bottom: 3px solid var(--gold);
+.gallery-filter-btn,
+.filter-chip {
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: var(--text-body);
+  border-radius: 99px;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
 }
 
-.why-card,
-.stat-card {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+.gallery-filter-btn:hover,
+.filter-chip:hover {
+  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.45);
 }
 
-/* ── Smooth Parallax Frame Support ── */
-[data-parallax-wrap] {
-  overflow: hidden;
+.gallery-filter-btn.active,
+.filter-chip.active {
+  background: var(--skeuo-surface-light);
+  color: var(--primary-dark);
+  border-color: rgba(15, 35, 64, 0.10);
+  box-shadow:
+    0 2px 6px rgba(15, 35, 64, 0.14),
+    0 1px 2px rgba(15, 35, 64, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 35, 64, 0.07);
 }
 
-[data-parallax] {
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-  transition: none !important;
+.gallery-filter-btn:active,
+.filter-chip:active {
+  transform: translateY(1px);
+  box-shadow: var(--skeuo-press);
+}
+
+/* ── Recessed Tactile Form Inputs, Textareas & Selects ── */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
+input[type="password"],
+textarea,
+select {
+  background: linear-gradient(180deg, #f0ede6 0%, #ffffff 32%, #fdfcfa 100%) !important;
+  border: 1px solid rgba(15, 35, 64, 0.18) !important;
+  box-shadow: var(--skeuo-well) !important;
+  border-radius: 10px;
+  transition:
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="search"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  background: #ffffff !important;
+  border-color: var(--gold) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(15, 35, 64, 0.08),
+    0 0 0 3px rgba(201, 168, 76, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  outline: none;
+}
+
+/* ── Physically Mounted Photo Frames ── */
+.vision-image-wrap,
+.image-placeholder,
+.editorial-placeholder,
+.photo-thumb,
+.feat-image-wrap,
+.split-image-wrap {
+  border: 4px solid #fbf9f4;
+  box-shadow:
+    0 6px 16px rgba(15, 35, 64, 0.14),
+    0 16px 36px rgba(15, 35, 64, 0.10),
+    0 0 0 1px rgba(15, 35, 64, 0.10),
+    inset 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.vision-image-badge {
+  background: var(--skeuo-surface-navy);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* ── Tactile FAQ Accordion Items ── */
+.faq-question {
+  transition: background 180ms ease;
+}
+
+.faq-item.open .faq-answer-inner {
+  box-shadow: inset 0 2px 6px rgba(15, 35, 64, 0.08);
+}
+
+/* ── Tactile Social Buttons in Footer ── */
+.footer-social a {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+}
+
+.footer-social a:hover {
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.38),
+    0 0 10px rgba(201, 168, 76, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.footer-social a:active {
+  transform: translateY(1px);
+  box-shadow: var(--skeuo-well-dark);
+}
+
+/* ── Mobile Drawer Tactile Close Button & Bar ── */
+.nav-drawer-close {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+}
+
+.nav-drawer-close:active {
+  transform: scale(0.96);
+  box-shadow: var(--skeuo-well-dark);
+}
+
+/* ── Gallery Sticky Filter Bar Tactile Panel ── */
+#gallery-filter-bar {
+  background: var(--skeuo-surface-light);
+  border-bottom: 1px solid rgba(15, 35, 64, 0.10);
+  box-shadow:
+    0 4px 14px rgba(15, 35, 64, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 35, 64, 0.05);
 }
 
 /* ───────────────────────────────────────────────────────
@@ -4636,14 +4301,6 @@ body:not(.about-page):not(.admissions-page):not(.contact-page):not(.facilities-p
   .intro-chevron-arrow,
   .intro-touch-arrow {
     animation: none !important;
-  }
-
-  .hero-scroll-stage {
-    height: auto !important;
-  }
-
-  .hero-scroll-stage #hero {
-    position: relative !important;
   }
 }
 

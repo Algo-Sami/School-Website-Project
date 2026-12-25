@@ -4,15 +4,15 @@
    ========================================================================== */
 
 :root {
-  --admin-navy: #002147;
-  --admin-navy-dark: #001630;
-  --admin-navy-light: #0d3a6d;
-  --admin-gold: #c8a248;
-  --admin-gold-hover: #b38e34;
-  --admin-gold-light: #e4c46f;
-  --admin-gold-glow: rgba(200, 162, 72, 0.2);
+  --admin-navy: #0f2340;
+  --admin-navy-dark: #0a172c;
+  --admin-navy-light: #183359;
+  --admin-gold: #c9a84c;
+  --admin-gold-hover: #a07c2e;
+  --admin-gold-light: #e8c96e;
+  --admin-gold-glow: rgba(201, 168, 76, 0.18);
   
-  --admin-bg: #f4f2ed;
+  --admin-bg: #f4f6fb;
   --admin-card-bg: #ffffff;
   --admin-border: #e2e8f0;
   --admin-border-focus: #3b82f6;
@@ -1849,9 +1849,9 @@ html, body {
 }
 
 .hub-card-btn.gallery:hover {
-  background: var(--admin-gold-hover, #b08210) !important;
+  background: var(--admin-gold-hover, #a07c2e) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(198, 146, 20, 0.4);
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.4);
   transform: translateY(-1px);
 }
 
@@ -1878,4 +1878,127 @@ html, body {
   border-color: var(--admin-navy-light) !important;
   color: var(--admin-navy) !important;
   transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════
+   ADMIN PANEL — MODERN TACTILE SKEUOMORPHISM
+   Matches the public site's raised ceramic panels,
+   recessed wells, and tactile hardware buttons.
+   ═══════════════════════════════════════════════════════ */
+
+body {
+  background: linear-gradient(180deg, #eef1f6 0%, #e7ecf3 100%);
+}
+
+.admin-header {
+  background: linear-gradient(180deg, #1a375e 0%, #0f2340 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 4px 16px rgba(10, 23, 44, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.admin-logo {
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Raised ceramic cards */
+.stat-card,
+.admin-card,
+.hub-card,
+.event-card,
+.login-card,
+.msg-card,
+.settings-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  outline: 1px solid rgba(15, 35, 64, 0.09);
+  outline-offset: -1px;
+  box-shadow:
+    0 3px 6px rgba(15, 35, 64, 0.08),
+    0 10px 24px rgba(15, 35, 64, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(15, 35, 64, 0.05);
+}
+
+/* Recessed segmented nav tab bar */
+.admin-nav-tabs {
+  background: linear-gradient(180deg, #0b1930 0%, #132847 100%);
+  padding: 5px;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.admin-nav-tab.active {
+  background: linear-gradient(180deg, #244875 0%, #163254 100%);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Tactile buttons with real press state */
+.btn,
+.hub-card-btn {
+  box-shadow:
+    0 2px 5px rgba(15, 35, 64, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 120ms ease, box-shadow 140ms ease, background 180ms ease;
+}
+
+.btn:active,
+.hub-card-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 6px rgba(15, 35, 64, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.hub-card-btn.gallery {
+  background: linear-gradient(180deg, #ecd078 0%, #c9a84c 55%, #aa852c 100%);
+  border: 1px solid #967222;
+}
+
+.hub-card-btn.messages {
+  background: linear-gradient(180deg, #21466d 0%, #0f2340 100%);
+  border: 1px solid #09172b;
+}
+
+.hub-card-btn.security {
+  background: linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+  box-shadow:
+    0 2px 4px rgba(15, 35, 64, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(15, 35, 64, 0.08);
+}
+
+/* Recessed inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+textarea,
+select {
+  background: linear-gradient(180deg, #edf0f5 0%, #ffffff 34%) !important;
+  border: 1px solid rgba(15, 35, 64, 0.16) !important;
+  box-shadow:
+    inset 0 2px 4px rgba(15, 35, 64, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background: #ffffff !important;
+  border-color: var(--admin-gold) !important;
+  box-shadow:
+    inset 0 1px 3px rgba(15, 35, 64, 0.08),
+    0 0 0 3px var(--admin-gold-glow) !important;
+  outline: none;
 }

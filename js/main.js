@@ -18,16 +18,11 @@
 
     if (!navbar) return;
 
-    // Scroll compaction — keep Oxford floating pill nav over pinned hero stage
-    const heroStage = document.getElementById('hero-scroll-stage');
+    // Scroll compaction
     const scrollHandler = () => {
-      const threshold = heroStage
-        ? Math.max(120, heroStage.offsetHeight - window.innerHeight * 0.35)
-        : 60;
-      navbar.classList.toggle('scrolled', window.scrollY > threshold);
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
     };
     window.addEventListener('scroll', scrollHandler, { passive: true });
-    window.addEventListener('resize', scrollHandler, { passive: true });
     scrollHandler(); // run immediately
 
     // All focusable items inside drawer
@@ -208,11 +203,26 @@
     });
   }
 
-  // ── Hero Text Animation Hook (managed smoothly by slideshow.js) ─
+  // ── Hero Text Animation on Slide Change ─────────────────────
 
   function initHeroTextAnimation() {
-    // Scroll-driven hero chapter swaps are smoothly animated via .hero-copy-swap
-    // in slideshow.js to avoid forced layout reflows during scrolling.
+    const headline = document.getElementById('hero-headline');
+    const sub = document.getElementById('hero-sub');
+    const label = document.getElementById('hero-label');
+
+    if (!headline) return;
+
+    // Observe changes and animate
+    const observer = new MutationObserver(() => {
+      [headline, sub, label].forEach((el) => {
+        if (!el) return;
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = 'hero-text-rise 0.7s cubic-bezier(0.22,1,0.36,1) both';
+      });
+    });
+
+    observer.observe(headline, { childList: true, subtree: true, characterData: true });
   }
 
   // ── Init ─────────────────────────────────────────────────────

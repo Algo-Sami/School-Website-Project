@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="theme-color" content="#002147" />
+  <meta name="theme-color" content="#0f2340" />
 
   <!-- ─── Primary Meta ─────────────────────────────── -->
   <!-- [DOMAIN CONFIG] Update canonical href when production domain changes -->
@@ -456,8 +456,8 @@
           decoding="async" loading="eager" fetchpriority="high" />
 
         <div class="nav-logo-text">
-          <span class="nav-school-name">Ashraf Islamia Model Public School</span>
-          <span class="nav-school-tagline">Mirza, Attock · Est. 1992</span>
+          <span class="nav-school-name">Ashraf Islamia MPSS</span>
+          <span class="nav-school-tagline">Enlightening Minds · Shaping Futures</span>
         </div>
       </a>
 
@@ -548,72 +548,59 @@
   <main id="main-content">
 
     <!-- ╔═══════════════════════════════════════════════
-         SCROLL-DRIVEN EDITORIAL HERO STAGE
-         Pinned hero — scrolling cycles all 5 campus chapters
+         HERO SECTION
     ═══════════════════════════════════════════════════ -->
-    <div id="hero-scroll-stage" class="hero-scroll-stage">
-      <section id="hero" aria-label="Hero — Scroll through school highlights">
+    <section id="hero" aria-label="Hero — School highlights slideshow">
 
-        <!-- Scroll-scrubbed slides (populated by slideshow.js) -->
-        <div class="hero-slideshow" role="region" aria-live="polite" aria-atomic="false" aria-label="Campus showcase"></div>
+      <!-- Slideshow container (populated by slideshow.js) -->
+      <div class="hero-slideshow" role="region" aria-live="polite" aria-atomic="false" aria-label="Slideshow"></div>
 
-        <!-- Bottom-up Oxford Navy scrim for crisp contrast -->
-        <div class="hero-overlay" aria-hidden="true"></div>
+      <!-- Dark overlay -->
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-        <!-- Editorial lower-left content block -->
-        <div class="hero-content">
-          <div class="hero-inner hero-copy-swap" id="hero-copy-block">
-            <span class="hero-label" id="hero-label" aria-live="polite">Established 1992 · Mirza, Attock</span>
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-inner">
+          <span class="hero-label" id="hero-label" aria-live="polite">Est. Since Decades</span>
 
-            <h1 class="hero-headline" id="hero-headline">
-              Knowledge grounded in character and purpose
-            </h1>
+          <h1 class="hero-headline" id="hero-headline">
+            Where <em>Excellence</em><br>Finds Its Home
+          </h1>
 
-            <p class="hero-sub" id="hero-sub">
-              Three decades of academic distinction, moral discipline, and dedicated mentorship in the heart of Mirza, Attock.
-            </p>
+          <p class="hero-sub" id="hero-sub">
+            A legacy of academic distinction, moral character, and transformative education — shaping the leaders of
+            tomorrow.
+          </p>
 
-            <div class="hero-ctas">
-              <a href="/about" class="btn btn-primary" id="hero-cta-explore">
-                <span id="hero-cta-text">Discover our school</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  aria-hidden="true">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </a>
-              <a href="/admissions" class="hero-link-quiet" id="hero-cta-admissions">
-                Admissions
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Editorial Chapter Progress Bar -->
-        <div class="hero-chapter-bar" aria-label="Hero chapter progress">
-          <div class="hero-chapter-bar-inner">
-            <div class="hero-chapter-meta">
-              <span class="hero-chapter-count" id="hero-chapter-count">01 / 05</span>
-              <span class="hero-chapter-title" id="hero-chapter-title">Heritage</span>
-            </div>
-
-            <!-- Interactive chapter progress bars (populated by slideshow.js) -->
-            <div class="hero-indicators" role="tablist" aria-label="Hero chapters"></div>
-
-            <!-- Scroll prompt -->
-            <div class="hero-scroll-hint" id="hero-scroll-hint" aria-hidden="true">
-              <span>Scroll to explore</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 5v14M6 13l6 6 6-6" />
+          <div class="hero-ctas">
+            <a href="#why-choose" class="btn btn-primary" id="hero-cta-explore">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
               </svg>
-            </div>
+              Explore Our School
+            </a>
+            <a href="/admissions" class="btn btn-outline" id="hero-cta-admissions">
+              Admissions
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+
+      <!-- Slide indicators (populated by slideshow.js) -->
+      <div class="hero-indicators" role="tablist" aria-label="Slideshow navigation"></div>
+
+      <!-- Scroll hint -->
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
 
 
     <!-- ╔═══════════════════════════════════════════════
