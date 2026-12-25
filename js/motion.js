@@ -250,6 +250,112 @@
 
 
   /* ══════════════════════════════════════════════════════════
+     7. TOP SCROLL PROGRESS BAR
+     Crisp 3px editorial reading hairline across the top edge.
+  ══════════════════════════════════════════════════════════ */
+
+  function initScrollProgressBar() {
+    if (document.getElementById('scroll-progress-bar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'scroll-progress-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    var ticking = false;
+    function updateBar() {
+      ticking = false;
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateBar, { passive: true });
+    updateBar();
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
+     8. SUBTLE EDITORIAL IMAGE PARALLAX
+     GPU-composited translate3d depth on key featured photos.
+  ══════════════════════════════════════════════════════════ */
+
+  function initEditorialParallax() {
+    if (prefersReduced) return;
+
+    var targets = Array.from(document.querySelectorAll(
+      '[data-parallax], .vision-image-wrap img, .about-hero-img img'
+    ));
+    if (!targets.length) return;
+
+    targets.forEach(function (img) {
+      var wrap = img.parentElement;
+      if (wrap) wrap.setAttribute('data-parallax-wrap', '');
+      img.setAttribute('data-parallax', '');
+    });
+
+    var ticking = false;
+    function updateParallax() {
+      ticking = false;
+      var vh = window.innerHeight;
+      targets.forEach(function (img) {
+        var wrap = img.parentElement;
+        if (!wrap) return;
+        var r = wrap.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        // Center progress: -1 (below) → 0 (center) → +1 (above)
+        var centerOffset = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        var shift = Math.max(-22, Math.min(22, centerOffset * 20));
+        img.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0) scale(1.06)';
+      });
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateParallax, { passive: true });
+    updateParallax();
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
+     9. EDITORIAL FRAME CLIP-PATH UNVEIL
+     Clean vertical wipe reveal on photography frames.
+  ══════════════════════════════════════════════════════════ */
+
+  function initEditorialFrames() {
+    var frames = document.querySelectorAll('.vision-image-wrap, .image-placeholder, .editorial-placeholder');
+    if (!frames.length) return;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      frames.forEach(function (f) { f.classList.add('visible'); });
+      return;
+    }
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+
+    frames.forEach(function (f) {
+      f.classList.add('reveal-frame');
+      obs.observe(f);
+    });
+  }
+
+
+  /* ══════════════════════════════════════════════════════════
      INIT
   ══════════════════════════════════════════════════════════ */
 
@@ -259,6 +365,9 @@
     initPageHeroReveal();
     initFooterReveal();
     initImageReveal();
+    initScrollProgressBar();
+    initEditorialParallax();
+    initEditorialFrames();
 
     // Scroll reveal runs:
     //  - Immediately on inner pages (body.intro-complete is set in HTML)

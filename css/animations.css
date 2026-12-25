@@ -331,6 +331,23 @@ img[loading="lazy"].img-revealed {
   will-change: auto;
 }
 
+/* Editorial clip-path unveil for featured photography frames */
+.reveal-frame {
+  clip-path: inset(8% 0 0 0);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    clip-path 780ms var(--ease-reveal),
+    opacity   620ms var(--ease-reveal),
+    transform 780ms var(--ease-reveal);
+}
+
+.reveal-frame.visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translateY(0);
+}
+
 
 /* ═══════════════════════════════════════════════════════
    MISCELLANEOUS UTILITY ANIMATIONS

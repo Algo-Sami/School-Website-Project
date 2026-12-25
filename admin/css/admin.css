@@ -4,15 +4,15 @@
    ========================================================================== */
 
 :root {
-  --admin-navy: #154e5a;
-  --admin-navy-dark: #103d47;
-  --admin-navy-light: #1e6b7b;
-  --admin-gold: #c2913e;
-  --admin-gold-hover: #946b24;
-  --admin-gold-light: #dfba70;
-  --admin-gold-glow: rgba(194, 145, 62, 0.18);
+  --admin-navy: #002147;
+  --admin-navy-dark: #001630;
+  --admin-navy-light: #0d3a6d;
+  --admin-gold: #f0cd46;
+  --admin-gold-hover: #d8b532;
+  --admin-gold-light: #f6dc74;
+  --admin-gold-glow: rgba(240, 205, 70, 0.22);
   
-  --admin-bg: #f4f8f8;
+  --admin-bg: #f4f2ed;
   --admin-card-bg: #ffffff;
   --admin-border: #e2e8f0;
   --admin-border-focus: #3b82f6;

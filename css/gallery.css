@@ -45,8 +45,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 60% 30%, rgba(194, 145, 62, 0.08) 0%, transparent 55%),
-    radial-gradient(ellipse at 15% 70%, rgba(45, 140, 160, 0.16) 0%, transparent 50%);
+    radial-gradient(ellipse at 60% 30%, rgba(240, 205, 70, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 70%, rgba(32, 178, 227, 0.12) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -335,7 +335,7 @@
 .album-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(21, 78, 90, 0.68) 0%, rgba(21, 78, 90, 0.1) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 33, 71, 0.72) 0%, rgba(0, 33, 71, 0.14) 60%, transparent 100%);
   display: flex;
   align-items: flex-end;
   padding: 20px;
@@ -732,7 +732,7 @@
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-dark);
   display: block;
   margin-bottom: 6px;
 }
@@ -788,7 +788,7 @@
 .photo-thumb-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(21, 78, 90, 0.35);
+  background: rgba(0, 33, 71, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -870,12 +870,12 @@
 .video-card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(21, 78, 90, 0.25);
+  background: rgba(0, 33, 71, 0.25);
   transition: background var(--t-fast);
 }
 
 .video-card:hover .video-card-overlay {
-  background: rgba(21, 78, 90, 0.45);
+  background: rgba(0, 33, 71, 0.45);
 }
 
 .video-card-play {

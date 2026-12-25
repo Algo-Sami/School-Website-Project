@@ -140,7 +140,7 @@
 }
 
 .hero-text .section-label {
-  color: var(--gold-light);
+  color: var(--primary);
   margin-bottom: 16px;
 }
 
@@ -633,7 +633,7 @@
 }
 
 .leadership-text .section-label {
-  color: var(--gold-light);
+  color: var(--primary);
 }
 
 .leadership-text h2 {
@@ -755,7 +755,7 @@
   aspect-ratio: 472 / 560; /* trims more from top and bottom */
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(21, 78, 90, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 33, 71, 0.12);
   border: 1px solid rgba(201, 168, 76, 0.35);
   background: var(--primary-dark);
 }

@@ -27,10 +27,10 @@
 
 /* Admissions section labels: slightly larger for legibility on light bg */
 .admissions-page .section-label {
-  font-size: 0.92rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--gold-dark);
+  letter-spacing: 0.08em;
+  color: var(--primary);
 }
 
 /* Light background section h2 titles — scoped to admissions sections */
@@ -159,7 +159,7 @@
 }
 
 .hero-text .section-label {
-  color: var(--gold-light);
+  color: var(--primary);
 }
 
 .hero-text h1 {
