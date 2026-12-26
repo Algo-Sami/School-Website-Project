@@ -138,11 +138,12 @@
 /* ─── Section: Admissions Hero ────────────────────────── */
 
 #admissions-hero {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, #0c1c30 100%);
+  background: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
   padding-top: clamp(100px, 12vw, 150px); /* standardised — matches about, faculty, contact, facilities */
   padding-bottom: var(--section-py);
-  color: var(--text-white);
+  color: var(--text-dark);
   overflow: hidden;
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
 }
 
 .hero-grid {
@@ -159,7 +160,7 @@
 }
 
 .hero-text .section-label {
-  color: var(--gold-light);
+  color: var(--gold-dark);
 }
 
 .hero-text h1 {
@@ -168,18 +169,18 @@
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 24px;
-  color: var(--text-white);
+  color: var(--text-dark);
 }
 
 .hero-text h1 em {
   font-style: normal;
-  color: var(--gold-light);
+  color: var(--gold-dark);
 }
 
 .hero-desc {
   font-size: clamp(1rem, 2vw, 1.12rem);
   line-height: 1.7;
-  color: var(--text-light);
+  color: var(--text-body);
   margin-bottom: 40px;
   max-width: 90%;
 }
@@ -271,8 +272,11 @@
 .reason-card {
   position: relative;
   padding: 36px 28px 32px;
-  background: var(--primary-dark);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  outline: 1px solid rgba(30, 37, 46, 0.09);
+  outline-offset: -1px;
+  box-shadow: var(--skeuo-raise-md);
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition: transform var(--t-med) var(--ease-smooth), box-shadow var(--t-med) var(--ease-smooth), border-color var(--t-med) ease;
@@ -313,13 +317,13 @@
 .reason-card h3 {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: #ffffff;
+  color: var(--text-dark);
   margin-bottom: 14px;
   font-weight: 700;
 }
 
 .reason-card p {
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-body);
   font-size: 0.93rem;
   line-height: 1.7;
 }
@@ -337,7 +341,11 @@
 .eligibility-card {
   position: relative;
   padding: 36px 28px;
-  background: var(--primary-dark);
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  outline: 1px solid rgba(30, 37, 46, 0.09);
+  outline-offset: -1px;
+  box-shadow: var(--skeuo-raise-md);
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition: transform var(--t-med) var(--ease-smooth), box-shadow var(--t-med);
@@ -359,7 +367,7 @@
 .eligibility-card h3 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--gold-light);
+  color: var(--gold-dark);
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -373,7 +381,7 @@
 }
 
 .eligibility-card p {
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--text-body);
   font-size: 0.94rem;
   line-height: 1.7;
 }
@@ -381,19 +389,19 @@
 .eligibility-note {
   margin-top: 40px;
   padding: 18px 28px;
-  background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.06));
+  background: linear-gradient(135deg, rgba(184,145,58,0.10), rgba(184,145,58,0.04));
   border-radius: var(--radius-md);
-  border: 1px solid rgba(201,168,76,0.25);
-  color: var(--primary-dark);
+  border: 1px solid rgba(184,145,58,0.28);
+  color: var(--text-dark);
   font-size: 0.92rem;
   font-style: italic;
   text-align: center;
 }
 
 .documents-container .eligibility-note {
-  color: var(--gold-light);
-  border-color: rgba(201, 168, 76, 0.4);
-  background: linear-gradient(135deg, rgba(201, 168, 76, 0.2), rgba(201, 168, 76, 0.1));
+  color: var(--gold-dark);
+  border-color: rgba(184, 145, 58, 0.35);
+  background: linear-gradient(135deg, rgba(184, 145, 58, 0.12), rgba(184, 145, 58, 0.05));
 }
 
 
@@ -444,8 +452,8 @@
 .step-number {
   width: 56px;
   height: 56px;
-  background: linear-gradient(135deg, var(--primary-dark), #1a2f4a);
-  color: var(--gold-light);
+  background: var(--skeuo-surface-light);
+  color: var(--gold-dark);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -453,7 +461,8 @@
   font-weight: 800;
   font-size: 1rem;
   margin: 0 auto 20px auto;
-  border: 3px solid var(--gold);
+  border: 2px solid var(--gold);
+  box-shadow: var(--skeuo-knob);
   position: relative;
   box-shadow: 0 0 0 5px rgba(201,168,76,0.1), 0 8px 24px rgba(0,0,0,0.18);
   transition: transform var(--t-fast) var(--ease-smooth), background var(--t-fast), box-shadow var(--t-fast);
@@ -533,7 +542,9 @@
 /* ─── Section: Required Documents ────────────────────── */
 
 .documents-container {
-  background: var(--primary-dark);
+  background: var(--skeuo-surface-cream);
+  border: 1px solid rgba(30, 37, 46, 0.08);
+  box-shadow: var(--skeuo-raise-md);
   border-radius: var(--radius-lg);
   padding: 48px;
   border: 1px solid rgba(255,255,255,0.07);
@@ -553,11 +564,12 @@
   align-items: flex-start;
   gap: 14px;
   font-size: 0.97rem;
-  color: rgba(255,255,255,0.82);
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-dark);
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(30, 37, 46, 0.09);
   border-radius: 10px;
   padding: 16px 18px;
+  box-shadow: var(--skeuo-raise-sm);
   transition: background var(--t-fast), border-color var(--t-fast);
 }
 
@@ -595,7 +607,11 @@
 .info-block {
   position: relative;
   padding: 32px 24px;
-  background: var(--primary-dark);
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  outline: 1px solid rgba(30, 37, 46, 0.09);
+  outline-offset: -1px;
+  box-shadow: var(--skeuo-raise-md);
   border-radius: var(--radius-lg);
   text-align: center;
   overflow: hidden;
@@ -626,14 +642,14 @@
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--gold);
+  color: var(--gold-dark);
   margin-bottom: 14px;
   font-weight: 700;
 }
 
 .info-block p {
   font-size: 0.93rem;
-  color: rgba(255,255,255,0.65);
+  color: var(--text-body);
   line-height: 1.65;
 }
 
@@ -802,14 +818,15 @@
 
 .admissions-cta {
   text-align: center;
-  background: linear-gradient(135deg, var(--primary-dark) 0%, #0d2340 60%, #162d42 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f2f0ea 100%);
   border-radius: var(--radius-lg);
   padding: 72px 40px;
   margin: 64px auto;
   max-width: 900px;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(201,168,76,0.2);
+  border: 1px solid rgba(184, 145, 58, 0.28);
+  box-shadow: var(--skeuo-raise-lg);
 }
 
 .admissions-cta::before {
@@ -833,13 +850,13 @@
 .admissions-cta h2 {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, 2.8rem);
-  color: #ffffff !important;
+  color: var(--text-dark);
   margin-bottom: 16px;
 }
 
 .admissions-cta p {
   font-size: 1.08rem;
-  color: rgba(255,255,255,0.65);
+  color: var(--text-body);
   max-width: 600px;
   margin: 0 auto 36px auto;
   line-height: 1.7;

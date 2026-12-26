@@ -33,10 +33,11 @@
 
 #gallery-hero {
   position: relative;
-  background: var(--primary-dark);
+  background: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
   padding-top: clamp(100px, 14vw, 160px);
   padding-bottom: 0;
   overflow: hidden;
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
 }
 
 /* Subtle radial glow overlay */
@@ -45,8 +46,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 60% 30%, rgba(201, 168, 76, 0.07) 0%, transparent 55%),
-    radial-gradient(ellipse at 15% 70%, rgba(42, 82, 152, 0.15) 0%, transparent 50%);
+    radial-gradient(ellipse at 60% 30%, rgba(184, 145, 58, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 70%, rgba(255, 255, 255, 0.65) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -55,7 +56,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(30, 37, 46, 0.045) 1px, transparent 1px);
   background-size: 30px 30px;
   pointer-events: none;
 }
@@ -83,7 +84,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 800;
-  color: var(--text-white);
+  color: var(--text-dark);
   line-height: 1.1;
   letter-spacing: -0.01em;
   margin-bottom: 20px;
@@ -91,15 +92,15 @@
 
 .gallery-hero-h1 em {
   font-style: italic;
-  color: var(--gold-light);
+  color: var(--gold-dark);
 }
 
 .gallery-hero-desc {
   font-size: clamp(1rem, 1.5vw, 1.1rem);
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--text-body);
   line-height: 1.8;
   max-width: 440px;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* Visual panel: stacked image cards */
@@ -182,7 +183,7 @@
   gap: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.7);
+  color: var(--text-body);
   letter-spacing: 0.04em;
 }
 
@@ -545,9 +546,9 @@
 
 /* Back button */
 .event-back-bar {
-  background: var(--primary-dark);
+  background: linear-gradient(180deg, #f3f1eb 0%, #eae7df 100%);
   padding: 14px 0;
-  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.09);
 }
 
 .event-back-btn {
@@ -556,7 +557,7 @@
   gap: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text-dark);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
@@ -585,11 +586,12 @@
 /* ─── Event Hero ─────────────────────────────────────── */
 
 #event-hero {
-  background: var(--primary-dark);
+  background: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
   position: relative;
   overflow: hidden;
   padding-top: clamp(36px, 6vw, 64px);
   padding-bottom: clamp(36px, 6vw, 64px);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
 }
 
 #event-hero::before {
@@ -617,7 +619,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 800;
-  color: var(--text-white);
+  color: var(--text-dark);
   line-height: 1.15;
   margin-bottom: 14px;
 }
@@ -627,7 +629,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-dark);
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -644,10 +646,10 @@
 
 .event-hero-desc {
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--text-body);
   line-height: 1.8;
   max-width: 480px;
-  font-weight: 300;
+  font-weight: 400;
   margin-bottom: 28px;
 }
 

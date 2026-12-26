@@ -10,37 +10,37 @@
 /* ─── Design Tokens ──────────────────────────────────── */
 
 :root {
-  /* Core palette */
-  --primary:        #1a3a5c;
-  --primary-light:  #2a5298;
-  --primary-dark:   #0f2340;
-  --gold:           #c9a84c;
-  --gold-light:     #e8c96e;
-  --gold-dark:      #a07c2e;
-  --cream:          #faf8f3;
-  --cream-dark:     #f0ece1;
+  /* Core palette — Cohesive Alabaster Off-White, Charcoal Ink & Brushed Gold */
+  --primary:        #2d3540;
+  --primary-light:  #495463;
+  --primary-dark:   #1e252e;
+  --gold:           #b8913a;
+  --gold-light:     #dfc06c;
+  --gold-dark:      #8a681e;
+  --cream:          #f7f6f2;
+  --cream-dark:     #eeece5;
 
   /* Text */
-  --text-dark:      #1a1a2e;
-  --text-body:      #3d4a5c;
-  --text-muted:     #7a8899;
-  --text-light:     #b8c5d0;
+  --text-dark:      #1e252e;
+  --text-body:      #434d59;
+  --text-muted:     #69737e;
+  --text-light:     #8f98a3;
   --text-white:     #ffffff;
 
   /* Surfaces */
   --surface:        #ffffff;
-  --surface-alt:    #f4f1ea;
+  --surface-alt:    #f2f0ea;
   --surface-card:   #ffffff;
 
-  /* Shadows */
-  --shadow-sm:      0 1px 4px rgba(26,58,92,0.07), 0 2px 8px rgba(26,58,92,0.05);
-  --shadow-md:      0 4px 16px rgba(26,58,92,0.10), 0 8px 32px rgba(26,58,92,0.07);
-  --shadow-lg:      0 8px 32px rgba(26,58,92,0.14), 0 16px 48px rgba(26,58,92,0.08);
-  --shadow-gold:    0 4px 24px rgba(201,168,76,0.25);
+  /* Shadows — neutral soft contact elevation */
+  --shadow-sm:      0 1px 4px rgba(30,37,46,0.06), 0 2px 8px rgba(30,37,46,0.04);
+  --shadow-md:      0 4px 16px rgba(30,37,46,0.08), 0 8px 28px rgba(30,37,46,0.06);
+  --shadow-lg:      0 8px 28px rgba(30,37,46,0.11), 0 16px 44px rgba(30,37,46,0.07);
+  --shadow-gold:    0 4px 20px rgba(184,145,58,0.24);
 
   /* Borders */
-  --border:         rgba(26,58,92,0.10);
-  --border-gold:    rgba(201,168,76,0.35);
+  --border:         rgba(30,37,46,0.10);
+  --border-gold:    rgba(184,145,58,0.38);
 
   /* Radius */
   --radius-sm:      6px;
@@ -66,9 +66,9 @@
   --container-max:  1200px;
   --container-px:   16px;
 
-  /* Navbar height & surface — shared across all pages for sticky offsets and color consistency */
+  /* Navbar height & frosted off-white tactile surface — shared across all pages */
   --navbar-height:  72px;
-  --navbar-bg:      rgba(15, 35, 64, 0.97);
+  --navbar-bg:      rgba(251, 250, 247, 0.96);
 }
 
 /* ─── Reset & Base ───────────────────────────────────── */
@@ -3801,68 +3801,69 @@ address {
 
 
 /* ═══════════════════════════════════════════════════════
-   MODERN TACTILE SKEUOMORPHISM LAYER
-   Preserves 100% of the original layout & navy/gold/cream
-   palette while adding physical bevels, raised hardware
-   buttons, recessed inset tracks/wells, and press physics.
+   MODERN TACTILE SKEUOMORPHISM + OFF-WHITE HARMONY LAYER
+   Replaces heavy dark bluish surfaces with warm porcelain
+   off-white molded panels, crisp charcoal ink, brushed
+   antique gold, raised ceramic cards, recessed wells,
+   and physical press physics — matching the reference UI.
    ═══════════════════════════════════════════════════════ */
 
 :root {
   /* Tactile lighting tokens (top-left light source) */
-  --skeuo-surface-light: linear-gradient(180deg, #ffffff 0%, #f4f1ea 100%);
-  --skeuo-surface-cream: linear-gradient(180deg, #fdfcf9 0%, #eeeae0 100%);
-  --skeuo-surface-navy:  linear-gradient(180deg, #21466d 0%, #142f4f 100%);
-  --skeuo-surface-gold:  linear-gradient(180deg, #edd382 0%, #cfa94b 52%, #b89134 100%);
-  --skeuo-well-bg:       linear-gradient(180deg, #e7e2d6 0%, #f6f3ec 100%);
+  --skeuo-surface-light: linear-gradient(180deg, #ffffff 0%, #f4f2ec 100%);
+  --skeuo-surface-cream: linear-gradient(180deg, #faf9f6 0%, #eeece6 100%);
+  --skeuo-surface-navy:  linear-gradient(180deg, #3c4654 0%, #242c36 100%);
+  --skeuo-surface-gold:  linear-gradient(180deg, #ebd07f 0%, #c8a145 54%, #b0892e 100%);
+  --skeuo-well-bg:       linear-gradient(180deg, #e7e5de 0%, #f5f3ee 100%);
 
   /* Raised bevel & grounded contact shadows */
   --skeuo-raise-sm:
-    0 2px 4px rgba(15, 35, 64, 0.10),
-    0 4px 10px rgba(15, 35, 64, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(15, 35, 64, 0.07);
+    0 2px 4px rgba(30, 37, 46, 0.08),
+    0 4px 10px rgba(30, 37, 46, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(30, 37, 46, 0.06);
 
   --skeuo-raise-md:
-    0 3px 6px rgba(15, 35, 64, 0.10),
-    0 10px 24px rgba(15, 35, 64, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    inset 0 -2px 0 rgba(15, 35, 64, 0.06);
+    0 3px 6px rgba(30, 37, 46, 0.08),
+    0 10px 24px rgba(30, 37, 46, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(30, 37, 46, 0.05);
 
   --skeuo-raise-lg:
-    0 6px 14px rgba(15, 35, 64, 0.12),
-    0 16px 36px rgba(15, 35, 64, 0.12),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -2px 0 rgba(15, 35, 64, 0.08);
+    0 6px 14px rgba(30, 37, 46, 0.11),
+    0 16px 36px rgba(30, 37, 46, 0.09),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(30, 37, 46, 0.07);
 
   --skeuo-raise-gold:
-    0 3px 6px rgba(15, 35, 64, 0.22),
-    0 6px 16px rgba(160, 124, 46, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -2px 0 rgba(122, 91, 20, 0.35);
+    0 3px 6px rgba(30, 37, 46, 0.16),
+    0 6px 16px rgba(184, 145, 58, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 0 rgba(122, 91, 20, 0.32);
 
   --skeuo-press:
-    inset 0 2px 5px rgba(15, 35, 64, 0.24),
-    inset 0 1px 2px rgba(15, 35, 64, 0.18),
-    0 1px 0 rgba(255, 255, 255, 0.75);
+    inset 0 2px 5px rgba(30, 37, 46, 0.20),
+    inset 0 1px 2px rgba(30, 37, 46, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.85);
 
   --skeuo-well:
-    inset 0 2px 5px rgba(15, 35, 64, 0.14),
-    inset 0 1px 2px rgba(15, 35, 64, 0.10),
-    0 1px 0 rgba(255, 255, 255, 0.92);
+    inset 0 2px 5px rgba(30, 37, 46, 0.12),
+    inset 0 1px 2px rgba(30, 37, 46, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.95);
 
   --skeuo-well-dark:
-    inset 0 2px 6px rgba(0, 0, 0, 0.42),
-    inset 0 1px 2px rgba(0, 0, 0, 0.32),
-    0 1px 0 rgba(255, 255, 255, 0.10);
+    inset 0 2px 6px rgba(0, 0, 0, 0.38),
+    inset 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.18);
 
   --skeuo-knob:
-    0 3px 6px rgba(15, 35, 64, 0.14),
-    0 6px 14px rgba(15, 35, 64, 0.10),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -2px 3px rgba(15, 35, 64, 0.08);
+    0 3px 6px rgba(30, 37, 46, 0.12),
+    0 6px 14px rgba(30, 37, 46, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -2px 3px rgba(30, 37, 46, 0.07);
 }
 
-/* ── Machined Tactile Header & Footer Bevels ── */
+/* ── Off-White Frosted Tactile Navbar (Scrolled + All Inner Pages) ── */
 #navbar.scrolled,
 .about-page #navbar,
 .admissions-page #navbar,
@@ -3870,43 +3871,241 @@ address {
 .facilities-page #navbar,
 .faculty-page #navbar,
 .gallery-page #navbar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--navbar-bg);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.09);
   box-shadow:
-    0 4px 18px rgba(7, 18, 36, 0.36),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 3px 14px rgba(30, 37, 46, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(30, 37, 46, 0.04);
+}
+
+#navbar.scrolled .nav-school-name,
+.about-page #navbar .nav-school-name,
+.admissions-page #navbar .nav-school-name,
+.contact-page #navbar .nav-school-name,
+.facilities-page #navbar .nav-school-name,
+.faculty-page #navbar .nav-school-name,
+.gallery-page #navbar .nav-school-name {
+  color: var(--text-dark);
+}
+
+#navbar.scrolled .nav-school-tagline,
+.about-page #navbar .nav-school-tagline,
+.admissions-page #navbar .nav-school-tagline,
+.contact-page #navbar .nav-school-tagline,
+.facilities-page #navbar .nav-school-tagline,
+.faculty-page #navbar .nav-school-tagline,
+.gallery-page #navbar .nav-school-tagline {
+  color: var(--gold-dark);
+}
+
+#navbar.scrolled .nav-link,
+.about-page #navbar .nav-link,
+.admissions-page #navbar .nav-link,
+.contact-page #navbar .nav-link,
+.facilities-page #navbar .nav-link,
+.faculty-page #navbar .nav-link,
+.gallery-page #navbar .nav-link {
+  color: var(--text-body);
+}
+
+#navbar.scrolled .nav-link:hover,
+.about-page #navbar .nav-link:hover,
+.admissions-page #navbar .nav-link:hover,
+.contact-page #navbar .nav-link:hover,
+.facilities-page #navbar .nav-link:hover,
+.faculty-page #navbar .nav-link:hover,
+.gallery-page #navbar .nav-link:hover,
+#navbar.scrolled .nav-link.active,
+.about-page #navbar .nav-link.active,
+.admissions-page #navbar .nav-link.active,
+.contact-page #navbar .nav-link.active,
+.facilities-page #navbar .nav-link.active,
+.faculty-page #navbar .nav-link.active,
+.gallery-page #navbar .nav-link.active {
+  color: var(--text-dark);
+}
+
+#navbar.scrolled .nav-hamburger:hover,
+.about-page #navbar .nav-hamburger:hover,
+.admissions-page #navbar .nav-hamburger:hover,
+.contact-page #navbar .nav-hamburger:hover,
+.facilities-page #navbar .nav-hamburger:hover,
+.faculty-page #navbar .nav-hamburger:hover,
+.gallery-page #navbar .nav-hamburger:hover {
+  background: rgba(30, 37, 46, 0.06);
+}
+
+#navbar.scrolled .nav-hamburger span,
+.about-page #navbar .nav-hamburger span,
+.admissions-page #navbar .nav-hamburger span,
+.contact-page #navbar .nav-hamburger span,
+.facilities-page #navbar .nav-hamburger span,
+.faculty-page #navbar .nav-hamburger span,
+.gallery-page #navbar .nav-hamburger span {
+  background: var(--text-dark);
 }
 
 .nav-logo-icon,
 .footer-logo-icon {
   box-shadow:
-    0 3px 8px rgba(0, 0, 0, 0.35),
-    0 0 0 2px rgba(201, 168, 76, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 3px 8px rgba(30, 37, 46, 0.18),
+    0 0 0 2px rgba(184, 145, 58, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
+/* Light neutral scrim over homepage hero photo (replaces bluish overlay) */
+.hero-overlay {
+  background:
+    linear-gradient(to right, rgba(20, 22, 26, 0.72) 0%, rgba(20, 22, 26, 0.34) 48%, rgba(20, 22, 26, 0.06) 76%, transparent 100%),
+    linear-gradient(to top, rgba(20, 22, 26, 0.56) 0%, transparent 45%) !important;
+}
+
+/* ── Off-White Molded Mobile Drawer ── */
+.nav-drawer {
+  background: var(--skeuo-surface-cream);
+  color: var(--text-dark);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 32px rgba(30, 37, 46, 0.12);
+}
+
+.nav-drawer-header {
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
+}
+
+.nav-drawer-school-name {
+  color: var(--text-dark);
+}
+
+.nav-drawer .nav-link {
+  color: var(--text-dark);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
+}
+
+.nav-drawer .nav-link:hover {
+  color: var(--gold-dark);
+}
+
+.nav-drawer-close {
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(30, 37, 46, 0.10);
+  color: var(--text-dark);
+  box-shadow: var(--skeuo-knob);
+}
+
+.nav-drawer-close:active {
+  transform: scale(0.96);
+  box-shadow: var(--skeuo-press);
+}
+
+/* ── Molded Off-White Footer (replaces dark navy footer) ── */
 #footer {
-  border-top: 1px solid rgba(201, 168, 76, 0.32);
-  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, #f3f1eb 0%, #eae7df 100%);
+  color: var(--text-body);
+  border-top: 1px solid rgba(184, 145, 58, 0.32);
+  box-shadow:
+    inset 0 6px 14px rgba(30, 37, 46, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* ── Recessed Stats Bar & Engraved Gold Accent Rule ── */
-#stats {
+.footer-school-name,
+.footer-col-title {
+  color: var(--text-dark);
+}
+
+.footer-desc,
+.footer-copy,
+.footer-link,
+.footer-contact-item,
+.footer-bottom-links a {
+  color: var(--text-body);
+}
+
+.footer-link:hover,
+.footer-contact-item a:hover,
+.footer-bottom-links a:hover {
+  color: var(--gold-dark);
+}
+
+.footer-contact-item svg {
+  color: var(--gold-dark);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(30, 37, 46, 0.10);
+}
+
+/* ── Recessed Off-White Stats Bands (Home, About, Faculty) ── */
+#stats,
+#about-stats,
+#faculty-stats {
+  background: var(--skeuo-well-bg);
   box-shadow:
-    inset 0 4px 12px rgba(0, 0, 0, 0.32),
-    inset 0 -3px 10px rgba(0, 0, 0, 0.26),
-    0 1px 0 rgba(255, 255, 255, 0.65);
-  border-top: 1px solid rgba(201, 168, 76, 0.35);
-  border-bottom: 1px solid rgba(201, 168, 76, 0.35);
+    inset 0 4px 10px rgba(30, 37, 46, 0.08),
+    inset 0 -3px 8px rgba(30, 37, 46, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+  border-top: 1px solid rgba(30, 37, 46, 0.07);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.07);
+}
+
+#stats .stat-item:not(:last-child)::after {
+  background: rgba(30, 37, 46, 0.10);
+}
+
+#stats .stat-number,
+#about-stats .stat-block-val,
+#faculty-stats .stat-number {
+  color: var(--gold-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+#stats .stat-label,
+#about-stats .stat-block-lbl,
+#faculty-stats .stat-label {
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+/* ── Off-White Principal Section & Admissions CTA (Home) ── */
+#principal {
+  background: linear-gradient(180deg, #f4f2ec 0%, #edeae2 100%);
+  border-top: 1px solid rgba(30, 37, 46, 0.07);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.07);
+  box-shadow:
+    inset 0 4px 12px rgba(30, 37, 46, 0.05),
+    inset 0 -4px 12px rgba(30, 37, 46, 0.05);
+}
+
+#principal .section-label--light {
+  color: var(--gold-dark);
+}
+
+#principal .section-title--light,
+#principal .principal-name {
+  color: var(--text-dark);
+}
+
+#principal .principal-quote {
+  color: var(--text-body);
+}
+
+#principal .principal-title {
+  color: var(--text-muted);
+}
+
+#principal .principal-avatar {
+  background: var(--skeuo-surface-light);
+  border: 2px solid rgba(184, 145, 58, 0.45);
+  color: var(--gold-dark);
 }
 
 .gold-rule {
   height: 4px;
   border-radius: 99px;
-  background: linear-gradient(180deg, #f0d787 0%, #c9a84c 55%, #a07c2e 100%);
+  background: linear-gradient(180deg, #ebd07f 0%, #b8913a 55%, #967220 100%);
   box-shadow:
-    0 1px 2px rgba(15, 35, 64, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 1px 2px rgba(30, 37, 46, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 /* ── Physical Tactile Buttons (Machined Press Physics) ── */
@@ -3922,19 +4121,20 @@ address {
 .btn-primary,
 .nav-cta {
   background: var(--skeuo-surface-gold);
-  border: 1px solid #9e7a28;
-  color: var(--primary-dark);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  border: 1px solid #967220;
+  color: #1e252e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.48);
   box-shadow: var(--skeuo-raise-gold);
 }
 
 .btn-primary:hover,
 .nav-cta:hover {
-  background: linear-gradient(180deg, #f4de95 0%, #d8b358 55%, #c1993a 100%);
+  background: linear-gradient(180deg, #f2dc94 0%, #d4ae50 55%, #bc9435 100%);
+  color: #1e252e;
   box-shadow:
-    0 5px 10px rgba(15, 35, 64, 0.24),
-    0 10px 22px rgba(160, 124, 46, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 5px 10px rgba(30, 37, 46, 0.18),
+    0 10px 22px rgba(184, 145, 58, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
     inset 0 -2px 0 rgba(122, 91, 20, 0.32);
   transform: translateY(-1px);
 }
@@ -3945,15 +4145,15 @@ address {
 .nav-cta[data-pressed] {
   transform: translateY(1px);
   box-shadow:
-    inset 0 2px 6px rgba(92, 66, 10, 0.45),
-    inset 0 1px 2px rgba(92, 66, 10, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.25);
+    inset 0 2px 6px rgba(92, 66, 10, 0.42),
+    inset 0 1px 2px rgba(92, 66, 10, 0.32),
+    0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-outline-dark {
   background: var(--skeuo-surface-light);
-  border: 1px solid rgba(26, 58, 92, 0.26);
-  color: var(--primary);
+  border: 1px solid rgba(30, 37, 46, 0.20);
+  color: var(--text-dark);
   box-shadow: var(--skeuo-raise-sm);
 }
 
@@ -3962,9 +4162,9 @@ address {
   border-color: var(--primary-dark);
   color: #ffffff;
   box-shadow:
-    0 4px 12px rgba(15, 35, 64, 0.28),
+    0 4px 12px rgba(30, 37, 46, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+    inset 0 -2px 0 rgba(0, 0, 0, 0.24);
 }
 
 .btn-outline-dark:active,
@@ -3975,36 +4175,57 @@ address {
 
 .btn-outline,
 .btn-outline-light {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(30, 37, 46, 0.18);
+  color: var(--text-dark);
+  box-shadow: var(--skeuo-raise-sm);
+}
+
+/* Keep transparent white outline readable over homepage hero photography */
+#hero .btn-outline {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
   box-shadow:
     0 3px 10px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+#hero .btn-outline:hover {
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.btn-outline:hover,
+.btn-outline-light:hover {
+  background: #ffffff;
+  color: var(--gold-dark);
+  border-color: var(--border-gold);
 }
 
 .btn-outline:active,
 .btn-outline-light:active {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--skeuo-press);
 }
 
 .btn-whatsapp-solid {
   background: linear-gradient(180deg, #32de73 0%, #22b859 100%);
   border: 1px solid #1a9447;
-  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.16);
   box-shadow:
-    0 3px 6px rgba(15, 35, 64, 0.18),
-    0 6px 14px rgba(34, 184, 89, 0.28),
+    0 3px 6px rgba(30, 37, 46, 0.14),
+    0 6px 14px rgba(34, 184, 89, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(16, 110, 50, 0.32);
+    inset 0 -2px 0 rgba(16, 110, 50, 0.30);
 }
 
 .btn-whatsapp-solid:active {
   transform: translateY(1px);
-  box-shadow: inset 0 2px 5px rgba(16, 110, 50, 0.48);
+  box-shadow: inset 0 2px 5px rgba(16, 110, 50, 0.44);
 }
 
 /* ── Tactile Recessed Hero Dots & Raised Active Gold LED ── */
@@ -4014,11 +4235,11 @@ address {
 }
 
 .hero-dot.active {
-  background: linear-gradient(180deg, #f3dc8d 0%, #c9a84c 100%);
+  background: linear-gradient(180deg, #f3dc8d 0%, #c8a145 100%);
   box-shadow:
-    0 0 8px rgba(232, 201, 110, 0.55),
-    0 2px 4px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    0 0 8px rgba(223, 192, 108, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
 /* ── Tactile Raised Ceramic Cards (All Public Pages) ── */
@@ -4042,10 +4263,11 @@ address {
 .campus-address-card,
 .form-decor-box,
 .social-card,
-.next-step-item {
+.next-step-item,
+.safety-block {
   background: var(--skeuo-surface-light);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  outline: 1px solid rgba(15, 35, 64, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  outline: 1px solid rgba(30, 37, 46, 0.09);
   outline-offset: -1px;
   box-shadow: var(--skeuo-raise-md);
   transition:
@@ -4066,16 +4288,40 @@ address {
   box-shadow: var(--skeuo-raise-lg);
 }
 
-/* Keep dark-surface stat blocks crisp with dark bevels */
+/* Raised stat blocks on About & Faculty pages */
+.stat-block,
+#faculty-stats .stat-item {
+  border-radius: var(--radius-md);
+  padding: 26px 18px;
+}
+
 .principal-portrait,
 .principal-avatar {
   box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+    0 10px 26px rgba(30, 37, 46, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 0 rgba(30, 37, 46, 0.06);
 }
 
-/* ── Machined Circular / Squircle Icon Dials (like plugin knobs) ── */
+/* ── Machined Circular / Squircle Icon Dials (FIXED sizing — no full-width bars!) ── */
+.value-icon,
+.form-instruction-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  color: var(--gold-dark);
+}
+
+.form-instruction-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
 .why-card-icon,
 .value-icon,
 .feat-icon-wrap,
@@ -4088,7 +4334,8 @@ address {
 .faq-icon,
 .timeline-marker {
   background: var(--skeuo-surface-light);
-  border: 1px solid rgba(15, 35, 64, 0.08);
+  border: 1px solid rgba(30, 37, 46, 0.08);
+  color: var(--gold-dark);
   box-shadow: var(--skeuo-knob);
 }
 
@@ -4096,19 +4343,31 @@ address {
 .value-icon:hover,
 .social-card-icon:hover {
   box-shadow:
-    0 4px 10px rgba(15, 35, 64, 0.16),
-    0 8px 18px rgba(201, 168, 76, 0.16),
+    0 4px 10px rgba(30, 37, 46, 0.14),
+    0 8px 18px rgba(184, 145, 58, 0.18),
     inset 0 1.5px 1px rgba(255, 255, 255, 1),
-    inset 0 -2px 3px rgba(15, 35, 64, 0.08);
+    inset 0 -2px 3px rgba(30, 37, 46, 0.07);
 }
 
-/* ── Recessed Segmented Switch Wells (matches reference "Fast | Slow | Auto") ── */
+/* ── Recessed Segmented Switch Wells (hugs buttons cleanly!) ── */
+#gallery-filter-bar {
+  background: var(--skeuo-surface-light);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.09);
+  box-shadow:
+    0 4px 14px rgba(30, 37, 46, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(30, 37, 46, 0.04);
+}
+
 #filter-wrap,
 .filter-wrap {
+  flex: 0 1 auto !important;
+  width: fit-content;
+  max-width: 100%;
   background: var(--skeuo-well-bg);
   padding: 6px;
   border-radius: 99px;
-  border: 1px solid rgba(15, 35, 64, 0.08);
+  border: 1px solid rgba(30, 37, 46, 0.08);
   box-shadow: var(--skeuo-well);
   gap: 4px;
 }
@@ -4117,6 +4376,7 @@ address {
   #filter-wrap,
   .filter-wrap {
     border-radius: 18px;
+    width: 100%;
   }
 }
 
@@ -4127,6 +4387,7 @@ address {
   box-shadow: none;
   color: var(--text-body);
   border-radius: 99px;
+  font-weight: 600;
   transition:
     background 180ms ease,
     color 180ms ease,
@@ -4136,20 +4397,21 @@ address {
 
 .gallery-filter-btn:hover,
 .filter-chip:hover {
-  color: var(--primary-dark);
-  background: rgba(255, 255, 255, 0.45);
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.55);
 }
 
+/* Raised ceramic white active thumb (matches Fast | Slow | Auto reference!) */
 .gallery-filter-btn.active,
 .filter-chip.active {
   background: var(--skeuo-surface-light);
-  color: var(--primary-dark);
-  border-color: rgba(15, 35, 64, 0.10);
+  color: var(--text-dark);
+  border-color: rgba(184, 145, 58, 0.35);
   box-shadow:
-    0 2px 6px rgba(15, 35, 64, 0.14),
-    0 1px 2px rgba(15, 35, 64, 0.10),
+    0 2px 6px rgba(30, 37, 46, 0.14),
+    0 1px 2px rgba(30, 37, 46, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(15, 35, 64, 0.07);
+    inset 0 -1px 0 rgba(30, 37, 46, 0.06);
 }
 
 .gallery-filter-btn:active,
@@ -4166,8 +4428,9 @@ input[type="search"],
 input[type="password"],
 textarea,
 select {
-  background: linear-gradient(180deg, #f0ede6 0%, #ffffff 32%, #fdfcfa 100%) !important;
-  border: 1px solid rgba(15, 35, 64, 0.18) !important;
+  background: linear-gradient(180deg, #eeece6 0%, #ffffff 32%, #fcfbf9 100%) !important;
+  border: 1px solid rgba(30, 37, 46, 0.16) !important;
+  color: var(--text-dark) !important;
   box-shadow: var(--skeuo-well) !important;
   border-radius: 10px;
   transition:
@@ -4186,9 +4449,9 @@ select:focus {
   background: #ffffff !important;
   border-color: var(--gold) !important;
   box-shadow:
-    inset 0 2px 4px rgba(15, 35, 64, 0.08),
-    0 0 0 3px rgba(201, 168, 76, 0.28),
-    0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    inset 0 2px 4px rgba(30, 37, 46, 0.06),
+    0 0 0 3px rgba(184, 145, 58, 0.25),
+    0 1px 0 rgba(255, 255, 255, 1) !important;
   outline: none;
 }
 
@@ -4199,21 +4462,25 @@ select:focus {
 .photo-thumb,
 .feat-image-wrap,
 .split-image-wrap {
-  border: 4px solid #fbf9f4;
+  background: var(--skeuo-well-bg);
+  border: 4px solid #ffffff;
   box-shadow:
-    0 6px 16px rgba(15, 35, 64, 0.14),
-    0 16px 36px rgba(15, 35, 64, 0.10),
-    0 0 0 1px rgba(15, 35, 64, 0.10),
-    inset 0 1px 4px rgba(0, 0, 0, 0.18);
+    0 6px 16px rgba(30, 37, 46, 0.12),
+    0 16px 34px rgba(30, 37, 46, 0.08),
+    0 0 0 1px rgba(30, 37, 46, 0.09),
+    inset 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 .vision-image-badge {
-  background: var(--skeuo-surface-navy);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 8px 22px rgba(0, 0, 0, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+  background: var(--skeuo-surface-light);
+  color: var(--text-dark);
+  border: 1px solid rgba(184, 145, 58, 0.35);
+  box-shadow: var(--skeuo-raise-lg);
+}
+
+.vision-image-badge p,
+.vision-image-badge span {
+  color: var(--text-dark);
 }
 
 /* ── Tactile FAQ Accordion Items ── */
@@ -4222,53 +4489,29 @@ select:focus {
 }
 
 .faq-item.open .faq-answer-inner {
-  box-shadow: inset 0 2px 6px rgba(15, 35, 64, 0.08);
+  box-shadow: inset 0 2px 6px rgba(30, 37, 46, 0.06);
 }
 
-/* ── Tactile Social Buttons in Footer ── */
+/* ── Tactile Social Buttons in Footer (Raised White Ceramic Dials) ── */
 .footer-social a {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.20),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.30);
+  background: var(--skeuo-surface-light);
+  border: 1px solid rgba(30, 37, 46, 0.10);
+  color: var(--text-dark);
+  box-shadow: var(--skeuo-knob);
 }
 
 .footer-social a:hover {
+  color: var(--gold-dark);
+  border-color: var(--border-gold);
   box-shadow:
-    0 3px 10px rgba(0, 0, 0, 0.38),
-    0 0 10px rgba(201, 168, 76, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    0 4px 10px rgba(30, 37, 46, 0.14),
+    0 0 12px rgba(184, 145, 58, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .footer-social a:active {
   transform: translateY(1px);
-  box-shadow: var(--skeuo-well-dark);
-}
-
-/* ── Mobile Drawer Tactile Close Button & Bar ── */
-.nav-drawer-close {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
-  box-shadow:
-    0 3px 8px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28);
-}
-
-.nav-drawer-close:active {
-  transform: scale(0.96);
-  box-shadow: var(--skeuo-well-dark);
-}
-
-/* ── Gallery Sticky Filter Bar Tactile Panel ── */
-#gallery-filter-bar {
-  background: var(--skeuo-surface-light);
-  border-bottom: 1px solid rgba(15, 35, 64, 0.10);
-  box-shadow:
-    0 4px 14px rgba(15, 35, 64, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(15, 35, 64, 0.05);
+  box-shadow: var(--skeuo-press);
 }
 
 /* ───────────────────────────────────────────────────────

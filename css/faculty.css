@@ -52,7 +52,7 @@
 
 /* ─── Hero Section ───────────────────────────────────── */
 #faculty-hero {
-  background: radial-gradient(circle at 30% 30%, var(--primary-dark) 0%, #081222 100%);
+  background: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
   padding-top: clamp(100px, 12vw, 150px);
   padding-bottom: clamp(60px, 8vw, 100px);
   position: relative;
@@ -85,7 +85,7 @@
 }
 
 .hero-text .section-label {
-  color: var(--gold-light);
+  color: var(--gold-dark);
   margin-bottom: 12px;
 }
 
@@ -93,18 +93,18 @@
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.8rem);
   font-weight: 800;
-  color: var(--text-white);
+  color: var(--text-dark);
   line-height: 1.15;
   margin-bottom: 24px;
 }
 
 .hero-text h1 span {
-  color: var(--gold-light);
+  color: var(--gold-dark);
 }
 
 .hero-text p {
   font-size: clamp(1rem, 2vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-body);
   line-height: 1.8;
   max-width: 520px;
   margin-bottom: 36px;
@@ -176,10 +176,10 @@
 
 /* ─── Faculty Statistics ──────────────────────────────── */
 #faculty-stats {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  background: var(--skeuo-well-bg);
   padding-block: var(--section-py-sm);
   position: relative;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
 }
 
 #faculty-stats .stats-grid {
@@ -198,7 +198,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 800;
-  color: var(--gold-light);
+  color: var(--gold-dark);
   line-height: 1;
   margin-bottom: 8px;
   display: block;
@@ -206,10 +206,10 @@
 
 #faculty-stats .stat-label {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--text-body);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* ─── Faculty Directory Filters ────────────────────────── */
@@ -431,10 +431,12 @@
 
 /* ─── Featured Educator Section ──────────────────────── */
 #featured-educator {
-  background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+  background: linear-gradient(180deg, #f4f2ec 0%, #eceae2 100%);
   padding-block: var(--section-py);
   position: relative;
   overflow: hidden;
+  border-top: 1px solid rgba(30, 37, 46, 0.08);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
 }
 
 
@@ -460,7 +462,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold-dark);
   display: block;
   margin-bottom: 14px;
 }
@@ -470,7 +472,7 @@
   font-size: clamp(1.2rem, 2.5vw, 1.75rem);
   font-style: italic;
   font-weight: 400;
-  color: rgba(255,255,255,0.92);
+  color: var(--text-dark);
   line-height: 1.65;
   margin-bottom: 32px;
   position: relative;
@@ -480,7 +482,7 @@
 
 .featured-phil-text {
   font-size: 1.05rem;
-  color: rgba(255,255,255,0.75);
+  color: var(--text-body);
   line-height: 1.8;
 }
 

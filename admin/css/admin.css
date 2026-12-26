@@ -4,15 +4,15 @@
    ========================================================================== */
 
 :root {
-  --admin-navy: #0f2340;
-  --admin-navy-dark: #0a172c;
-  --admin-navy-light: #183359;
-  --admin-gold: #c9a84c;
-  --admin-gold-hover: #a07c2e;
-  --admin-gold-light: #e8c96e;
-  --admin-gold-glow: rgba(201, 168, 76, 0.18);
+  --admin-navy: #2d3540;
+  --admin-navy-dark: #1e252e;
+  --admin-navy-light: #495463;
+  --admin-gold: #b8913a;
+  --admin-gold-hover: #8a681e;
+  --admin-gold-light: #dfc06c;
+  --admin-gold-glow: rgba(184, 145, 58, 0.22);
   
-  --admin-bg: #f4f6fb;
+  --admin-bg: #f4f2ec;
   --admin-card-bg: #ffffff;
   --admin-border: #e2e8f0;
   --admin-border-focus: #3b82f6;
@@ -415,8 +415,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #183359 0%, #0f2340 100%);
-  color: #94a3b8;
+  background: linear-gradient(135deg, #eeece6 0%, #e4e1d9 100%);
+  color: #68737e;
   gap: 0.5rem;
   font-size: 0.85rem;
 }
@@ -1058,8 +1058,8 @@ textarea.form-control {
 .form-control:focus,
 .form-input:focus {
   background: #ffffff;
-  border-color: var(--admin-navy, #0f2340);
-  box-shadow: 0 0 0 4px rgba(15, 35, 64, 0.08);
+  border-color: var(--admin-gold, #b8913a);
+  box-shadow: 0 0 0 4px rgba(184, 145, 58, 0.16);
 }
 
 .form-control::placeholder,
@@ -1887,22 +1887,28 @@ html, body {
    ═══════════════════════════════════════════════════════ */
 
 body {
-  background: linear-gradient(180deg, #eef1f6 0%, #e7ecf3 100%);
+  background: linear-gradient(180deg, #f7f6f2 0%, #eeece6 100%);
 }
 
 .admin-header {
-  background: linear-gradient(180deg, #1a375e 0%, #0f2340 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #ffffff 0%, #f3f1eb 100%);
+  color: var(--admin-navy-dark);
+  border-bottom: 1px solid rgba(30, 37, 46, 0.10);
   box-shadow:
-    0 4px 16px rgba(10, 23, 44, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    0 3px 14px rgba(30, 37, 46, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(30, 37, 46, 0.05);
+}
+
+.admin-brand,
+.admin-brand-text h1 {
+  color: var(--admin-navy-dark);
 }
 
 .admin-logo {
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 2px 6px rgba(30, 37, 46, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 /* Raised ceramic cards */
@@ -1913,32 +1919,38 @@ body {
 .login-card,
 .msg-card,
 .settings-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  outline: 1px solid rgba(15, 35, 64, 0.09);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f3ee 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  outline: 1px solid rgba(30, 37, 46, 0.09);
   outline-offset: -1px;
   box-shadow:
-    0 3px 6px rgba(15, 35, 64, 0.08),
-    0 10px 24px rgba(15, 35, 64, 0.07),
+    0 3px 6px rgba(30, 37, 46, 0.07),
+    0 10px 24px rgba(30, 37, 46, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 0 rgba(15, 35, 64, 0.05);
+    inset 0 -2px 0 rgba(30, 37, 46, 0.05);
 }
 
 /* Recessed segmented nav tab bar */
 .admin-nav-tabs {
-  background: linear-gradient(180deg, #0b1930 0%, #132847 100%);
+  background: linear-gradient(180deg, #e7e5de 0%, #f4f2ec 100%);
   padding: 5px;
-  border-radius: 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(30, 37, 46, 0.08);
   box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.45),
-    0 1px 0 rgba(255, 255, 255, 0.10);
+    inset 0 2px 5px rgba(30, 37, 46, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.admin-nav-tab {
+  color: var(--admin-navy);
 }
 
 .admin-nav-tab.active {
-  background: linear-gradient(180deg, #244875 0%, #163254 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f3f1eb 100%);
+  color: var(--admin-navy-dark);
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 2px 6px rgba(30, 37, 46, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 /* Tactile buttons with real press state */
@@ -1965,8 +1977,8 @@ body {
 }
 
 .hub-card-btn.messages {
-  background: linear-gradient(180deg, #21466d 0%, #0f2340 100%);
-  border: 1px solid #09172b;
+  background: linear-gradient(180deg, #3c4654 0%, #242c36 100%);
+  border: 1px solid #1a2028;
 }
 
 .hub-card-btn.security {
