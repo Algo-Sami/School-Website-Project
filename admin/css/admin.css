@@ -4,15 +4,15 @@
    ========================================================================== */
 
 :root {
-  --admin-navy: #2d3540;
-  --admin-navy-dark: #1e252e;
-  --admin-navy-light: #495463;
-  --admin-gold: #b8913a;
-  --admin-gold-hover: #8a681e;
-  --admin-gold-light: #dfc06c;
-  --admin-gold-glow: rgba(184, 145, 58, 0.22);
+  --admin-navy: #02457A;
+  --admin-navy-dark: #001B48;
+  --admin-navy-light: #018ABE;
+  --admin-gold: #018ABE;
+  --admin-gold-hover: #026B96;
+  --admin-gold-light: #97CADB;
+  --admin-gold-glow: rgba(1, 138, 190, 0.22);
   
-  --admin-bg: #f4f2ec;
+  --admin-bg: #F2F7F9;
   --admin-card-bg: #ffffff;
   --admin-border: #e2e8f0;
   --admin-border-focus: #3b82f6;
@@ -31,10 +31,10 @@
   --admin-radius-sm: 8px;
   --admin-radius-lg: 16px;
   
-  --admin-shadow-sm: 0 1px 3px rgba(15, 35, 64, 0.05);
-  --admin-shadow: 0 4px 12px rgba(15, 35, 64, 0.08);
-  --admin-shadow-lg: 0 10px 30px rgba(15, 35, 64, 0.12);
-  --admin-shadow-hover: 0 12px 28px rgba(15, 35, 64, 0.15);
+  --admin-shadow-sm: 0 1px 3px rgba(0, 27, 72, 0.05);
+  --admin-shadow: 0 4px 12px rgba(0, 27, 72, 0.08);
+  --admin-shadow-lg: 0 10px 30px rgba(0, 27, 72, 0.12);
+  --admin-shadow-hover: 0 12px 28px rgba(0, 27, 72, 0.15);
 
   --admin-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --admin-font-serif: 'Playfair Display', Georgia, serif;
@@ -239,7 +239,7 @@ body {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--admin-navy-light);
-  box-shadow: 0 4px 12px rgba(15, 35, 64, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 27, 72, 0.25);
   transform: translateY(-1px);
 }
 
@@ -339,7 +339,7 @@ body {
 }
 
 .stat-icon.events {
-  background: rgba(15, 35, 64, 0.08);
+  background: rgba(0, 27, 72, 0.08);
   color: var(--admin-navy);
 }
 
@@ -1058,8 +1058,8 @@ textarea.form-control {
 .form-control:focus,
 .form-input:focus {
   background: #ffffff;
-  border-color: var(--admin-gold, #b8913a);
-  box-shadow: 0 0 0 4px rgba(184, 145, 58, 0.16);
+  border-color: var(--admin-gold, #018ABE);
+  box-shadow: 0 0 0 4px rgba(1, 138, 190, 0.16);
 }
 
 .form-control::placeholder,
@@ -1153,9 +1153,9 @@ textarea.form-input {
 }
 
 .admin-nav-tab.active {
-  background: rgba(201, 168, 76, 0.2);
+  background: rgba(1, 138, 190, 0.2);
   color: var(--admin-gold-light);
-  border: 1px solid rgba(201, 168, 76, 0.4);
+  border: 1px solid rgba(1, 138, 190, 0.4);
 }
 
 .nav-badge-unread {
@@ -1258,7 +1258,7 @@ textarea.form-input {
 .messages-search-input:focus {
   outline: none;
   border-color: var(--admin-navy-light);
-  box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.1);
+  box-shadow: 0 0 0 3px rgba(2, 69, 122, 0.1);
 }
 
 /* Messages List */
@@ -1746,7 +1746,7 @@ html, body {
 .hub-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 32px -4px rgba(15, 23, 42, 0.12);
-  border-color: rgba(15, 35, 64, 0.2);
+  border-color: rgba(0, 27, 72, 0.2);
 }
 
 .hub-card.gallery:hover::before {
@@ -1849,9 +1849,9 @@ html, body {
 }
 
 .hub-card-btn.gallery:hover {
-  background: var(--admin-gold-hover, #a07c2e) !important;
+  background: var(--admin-gold-hover, #026B96) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.4);
+  box-shadow: 0 4px 14px rgba(1, 138, 190, 0.4);
   transform: translateY(-1px);
 }
 
@@ -1863,7 +1863,7 @@ html, body {
 .hub-card-btn.messages:hover {
   background: var(--admin-navy-light) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(15, 35, 64, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 27, 72, 0.4);
   transform: translateY(-1px);
 }
 
@@ -1887,27 +1887,26 @@ html, body {
    ═══════════════════════════════════════════════════════ */
 
 body {
-  background: linear-gradient(180deg, #f7f6f2 0%, #eeece6 100%);
+  background: linear-gradient(180deg, #F7FBFD 0%, #E7F2F6 100%);
 }
 
 .admin-header {
-  background: linear-gradient(180deg, #ffffff 0%, #f3f1eb 100%);
-  color: var(--admin-navy-dark);
-  border-bottom: 1px solid rgba(30, 37, 46, 0.10);
+  background: linear-gradient(180deg, #02457A 0%, #001B48 100%);
+  color: #FFFFFF;
+  border-bottom: 2px solid #018ABE;
   box-shadow:
-    0 3px 14px rgba(30, 37, 46, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(30, 37, 46, 0.05);
+    0 4px 18px rgba(0, 27, 72, 0.30),
+    inset 0 1px 0 rgba(151, 202, 219, 0.22);
 }
 
 .admin-brand,
 .admin-brand-text h1 {
-  color: var(--admin-navy-dark);
+  color: #FFFFFF;
 }
 
 .admin-logo {
   box-shadow:
-    0 2px 6px rgba(30, 37, 46, 0.14),
+    0 2px 6px rgba(0, 12, 32, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
@@ -1919,45 +1918,45 @@ body {
 .login-card,
 .msg-card,
 .settings-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f3ee 100%);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  outline: 1px solid rgba(30, 37, 46, 0.09);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FA 100%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  outline: 1px solid rgba(2, 69, 122, 0.10);
   outline-offset: -1px;
   box-shadow:
-    0 3px 6px rgba(30, 37, 46, 0.07),
-    0 10px 24px rgba(30, 37, 46, 0.06),
+    0 3px 6px rgba(0, 27, 72, 0.08),
+    0 10px 24px rgba(0, 27, 72, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 0 rgba(30, 37, 46, 0.05);
+    inset 0 -2px 0 rgba(2, 69, 122, 0.06);
 }
 
 /* Recessed segmented nav tab bar */
 .admin-nav-tabs {
-  background: linear-gradient(180deg, #e7e5de 0%, #f4f2ec 100%);
+  background: linear-gradient(180deg, #001538 0%, #002359 100%);
   padding: 5px;
   border-radius: 99px;
-  border: 1px solid rgba(30, 37, 46, 0.08);
+  border: 1px solid rgba(151, 202, 219, 0.18);
   box-shadow:
-    inset 0 2px 5px rgba(30, 37, 46, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.95);
+    inset 0 2px 5px rgba(0, 12, 32, 0.48),
+    0 1px 0 rgba(151, 202, 219, 0.14);
 }
 
 .admin-nav-tab {
-  color: var(--admin-navy);
+  color: #D6E8EE;
 }
 
 .admin-nav-tab.active {
-  background: linear-gradient(180deg, #ffffff 0%, #f3f1eb 100%);
-  color: var(--admin-navy-dark);
+  background: linear-gradient(180deg, #018ABE 0%, #026B96 100%);
+  color: #FFFFFF;
   box-shadow:
-    0 2px 6px rgba(30, 37, 46, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 2px 6px rgba(0, 12, 32, 0.34),
+    inset 0 1px 0 rgba(151, 202, 219, 0.45);
 }
 
 /* Tactile buttons with real press state */
 .btn,
 .hub-card-btn {
   box-shadow:
-    0 2px 5px rgba(15, 35, 64, 0.16),
+    0 2px 5px rgba(0, 27, 72, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 0 -2px 0 rgba(0, 0, 0, 0.18);
   transition: transform 120ms ease, box-shadow 140ms ease, background 180ms ease;
@@ -1967,26 +1966,26 @@ body {
 .hub-card-btn:active {
   transform: translateY(1px);
   box-shadow:
-    inset 0 2px 6px rgba(15, 35, 64, 0.35),
+    inset 0 2px 6px rgba(0, 27, 72, 0.35),
     0 1px 0 rgba(255, 255, 255, 0.4) !important;
 }
 
 .hub-card-btn.gallery {
-  background: linear-gradient(180deg, #ecd078 0%, #c9a84c 55%, #aa852c 100%);
-  border: 1px solid #967222;
+  background: linear-gradient(180deg, #018ABE 0%, #026B96 58%, #02457A 100%);
+  border: 1px solid #001B48;
 }
 
 .hub-card-btn.messages {
-  background: linear-gradient(180deg, #3c4654 0%, #242c36 100%);
-  border: 1px solid #1a2028;
+  background: linear-gradient(180deg, #02457A 0%, #001B48 100%);
+  border: 1px solid #001538;
 }
 
 .hub-card-btn.security {
-  background: linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDF5F8 100%);
   box-shadow:
-    0 2px 4px rgba(15, 35, 64, 0.08),
+    0 2px 4px rgba(0, 27, 72, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(15, 35, 64, 0.08);
+    inset 0 -1px 0 rgba(2, 69, 122, 0.10);
 }
 
 /* Recessed inputs */
@@ -1997,11 +1996,11 @@ input[type="search"],
 input[type="date"],
 textarea,
 select {
-  background: linear-gradient(180deg, #edf0f5 0%, #ffffff 34%) !important;
-  border: 1px solid rgba(15, 35, 64, 0.16) !important;
+  background: linear-gradient(180deg, #EBF4F7 0%, #FFFFFF 34%) !important;
+  border: 1px solid rgba(2, 69, 122, 0.18) !important;
   box-shadow:
-    inset 0 2px 4px rgba(15, 35, 64, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    inset 0 2px 4px rgba(0, 27, 72, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
 input:focus,
@@ -2010,7 +2009,7 @@ select:focus {
   background: #ffffff !important;
   border-color: var(--admin-gold) !important;
   box-shadow:
-    inset 0 1px 3px rgba(15, 35, 64, 0.08),
+    inset 0 1px 3px rgba(0, 27, 72, 0.08),
     0 0 0 3px var(--admin-gold-glow) !important;
   outline: none;
 }

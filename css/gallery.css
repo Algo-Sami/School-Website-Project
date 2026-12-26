@@ -23,7 +23,7 @@
   background: var(--navbar-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 rgba(201, 168, 76, 0.12);
+  box-shadow: 0 1px 0 rgba(1, 138, 190, 0.12);
 }
 
 
@@ -33,11 +33,11 @@
 
 #gallery-hero {
   position: relative;
-  background: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
+  background: linear-gradient(135deg, #001B48 0%, #02457A 100%);
   padding-top: clamp(100px, 14vw, 160px);
   padding-bottom: 0;
   overflow: hidden;
-  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
+  border-bottom: 3px solid #018ABE;
 }
 
 /* Subtle radial glow overlay */
@@ -46,8 +46,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 60% 30%, rgba(184, 145, 58, 0.08) 0%, transparent 55%),
-    radial-gradient(ellipse at 15% 70%, rgba(255, 255, 255, 0.65) 0%, transparent 50%);
+    radial-gradient(ellipse at 60% 30%, rgba(1, 138, 190, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 70%, rgba(151, 202, 219, 0.14) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -56,7 +56,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(30, 37, 46, 0.045) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(214, 232, 238, 0.08) 1px, transparent 1px);
   background-size: 30px 30px;
   pointer-events: none;
 }
@@ -84,7 +84,7 @@
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 800;
-  color: var(--text-dark);
+  color: #FFFFFF;
   line-height: 1.1;
   letter-spacing: -0.01em;
   margin-bottom: 20px;
@@ -92,12 +92,12 @@
 
 .gallery-hero-h1 em {
   font-style: italic;
-  color: var(--gold-dark);
+  color: #97CADB;
 }
 
 .gallery-hero-desc {
   font-size: clamp(1rem, 1.5vw, 1.1rem);
-  color: var(--text-body);
+  color: #D6E8EE;
   line-height: 1.8;
   max-width: 440px;
   font-weight: 400;
@@ -183,7 +183,7 @@
   gap: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--text-body);
+  color: #D6E8EE;
   letter-spacing: 0.04em;
 }
 
@@ -204,7 +204,7 @@
   position: sticky;
   top: var(--navbar-height, 72px); /* matches navbar height token from style.css */
   z-index: 100;
-  box-shadow: 0 2px 12px rgba(26, 58, 92, 0.06);
+  box-shadow: 0 2px 12px rgba(2, 69, 122, 0.06);
 }
 
 #gallery-filter-bar .container {
@@ -251,14 +251,14 @@
 .gallery-filter-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
-  background: rgba(26, 58, 92, 0.05);
+  background: rgba(2, 69, 122, 0.05);
 }
 
 .gallery-filter-btn.active {
   background: var(--primary);
   border-color: var(--primary);
   color: var(--text-white);
-  box-shadow: 0 3px 12px rgba(26, 58, 92, 0.25);
+  box-shadow: 0 3px 12px rgba(2, 69, 122, 0.25);
 }
 
 .gallery-filter-count {
@@ -336,7 +336,7 @@
 .album-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 35, 64, 0.7) 0%, rgba(15, 35, 64, 0.1) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 27, 72, 0.7) 0%, rgba(0, 27, 72, 0.1) 60%, transparent 100%);
   display: flex;
   align-items: flex-end;
   padding: 20px;
@@ -372,7 +372,7 @@
   text-transform: uppercase;
   padding: 5px 12px;
   border-radius: 50px;
-  border: 1px solid rgba(201, 168, 76, 0.3);
+  border: 1px solid rgba(1, 138, 190, 0.3);
 }
 
 /* Card body */
@@ -435,10 +435,10 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--primary);
-  background: rgba(26, 58, 92, 0.07);
+  background: rgba(2, 69, 122, 0.07);
   padding: 5px 12px;
   border-radius: 50px;
-  border: 1px solid rgba(26, 58, 92, 0.12);
+  border: 1px solid rgba(2, 69, 122, 0.12);
 }
 
 .album-count-badge svg {
@@ -502,7 +502,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: rgba(26, 58, 92, 0.06);
+  background: rgba(2, 69, 122, 0.06);
   border: 2px solid var(--border-gold);
   display: flex;
   align-items: center;
@@ -546,9 +546,9 @@
 
 /* Back button */
 .event-back-bar {
-  background: linear-gradient(180deg, #f3f1eb 0%, #eae7df 100%);
+  background: #D6E8EE;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(30, 37, 46, 0.09);
+  border-bottom: 1px solid rgba(2, 69, 122, 0.14);
 }
 
 .event-back-btn {
@@ -556,8 +556,8 @@
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-dark);
+  font-weight: 700;
+  color: #001B48;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
@@ -586,19 +586,19 @@
 /* ─── Event Hero ─────────────────────────────────────── */
 
 #event-hero {
-  background: linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
+  background: linear-gradient(135deg, #001B48 0%, #02457A 100%);
   position: relative;
   overflow: hidden;
   padding-top: clamp(36px, 6vw, 64px);
   padding-bottom: clamp(36px, 6vw, 64px);
-  border-bottom: 1px solid rgba(30, 37, 46, 0.08);
+  border-bottom: 3px solid #018ABE;
 }
 
 #event-hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 70% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 70% 50%, rgba(1, 138, 190, 0.06) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -619,7 +619,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 800;
-  color: var(--text-dark);
+  color: #FFFFFF;
   line-height: 1.15;
   margin-bottom: 14px;
 }
@@ -629,7 +629,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: #97CADB;
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -641,12 +641,12 @@
   display: block;
   width: 24px;
   height: 1.5px;
-  background: var(--gold);
+  background: #018ABE;
 }
 
 .event-hero-desc {
   font-size: 1rem;
-  color: var(--text-body);
+  color: #D6E8EE;
   line-height: 1.8;
   max-width: 480px;
   font-weight: 400;
@@ -666,8 +666,8 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--gold-light);
-  border: 1px solid rgba(201, 168, 76, 0.3);
-  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(1, 138, 190, 0.3);
+  background: rgba(1, 138, 190, 0.08);
   padding: 8px 18px;
   border-radius: 50px;
   letter-spacing: 0.02em;
@@ -684,7 +684,7 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(201, 168, 76, 0.2);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(1, 138, 190, 0.2);
 }
 
 .event-cover-img {
@@ -754,7 +754,7 @@
   white-space: nowrap;
   padding: 6px 14px;
   border-radius: 50px;
-  background: rgba(26, 58, 92, 0.06);
+  background: rgba(2, 69, 122, 0.06);
   border: 1px solid var(--border);
 }
 
@@ -790,7 +790,7 @@
 .photo-thumb-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 35, 64, 0.35);
+  background: rgba(0, 27, 72, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -872,12 +872,12 @@
 .video-card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 35, 64, 0.25);
+  background: rgba(0, 27, 72, 0.25);
   transition: background var(--t-fast);
 }
 
 .video-card:hover .video-card-overlay {
-  background: rgba(15, 35, 64, 0.45);
+  background: rgba(0, 27, 72, 0.45);
 }
 
 .video-card-play {
@@ -888,7 +888,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: rgba(201, 168, 76, 0.9);
+  background: rgba(1, 138, 190, 0.9);
   color: var(--primary-dark);
   display: flex;
   align-items: center;
@@ -1088,8 +1088,8 @@
 
 #lb-prev:hover,
 #lb-next:hover {
-  background: rgba(201, 168, 76, 0.25);
-  border-color: rgba(201, 168, 76, 0.5);
+  background: rgba(1, 138, 190, 0.25);
+  border-color: rgba(1, 138, 190, 0.5);
   transform: scale(1.08);
 }
 
@@ -1160,7 +1160,7 @@
   width: 100%;
   max-width: 800px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(201, 168, 76, 0.15);
+  border: 1px solid rgba(1, 138, 190, 0.15);
 }
 
 .vm-header {
@@ -1273,7 +1273,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 50%, rgba(201, 168, 76, 0.06) 0%, transparent 60%);
+  background: radial-gradient(ellipse at 50% 50%, rgba(1, 138, 190, 0.06) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -1284,8 +1284,8 @@
 
 .gallery-cta-badge {
   display: inline-block;
-  background: rgba(201, 168, 76, 0.12);
-  border: 1px solid rgba(201, 168, 76, 0.4);
+  background: rgba(1, 138, 190, 0.12);
+  border: 1px solid rgba(1, 138, 190, 0.4);
   border-radius: 50px;
   padding: 7px 20px;
   font-size: 0.72rem;
